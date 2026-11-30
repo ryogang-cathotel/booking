@@ -79,6 +79,7 @@ h1{font-size:1.25rem;margin:0 0 2px;color:var(--teal)}
   <p class="note" id="osel"></p>
   <div class="orow"><button class="ob" onclick="adjust(-1)">มีคนจอง (−1 ห้อง)</button><button class="ob" onclick="adjust(1)">ยกเลิก (+1 ห้อง)</button></div>
   <div class="orow"><button class="ob" onclick="setAll(0)">ปิดวัน (เต็ม)</button><button class="ob" onclick="setAll(DEFAULT_ROOMS)">เปิดว่างทั้งหมด</button></div>
+  <input id="opw" type="password" placeholder="รหัสผ่านแอดมิน" hidden style="width:100%;box-sizing:border-box;padding:10px;border-radius:12px;border:1px solid var(--tan);background:var(--card);color:var(--ink);font:inherit;margin:4px 0 8px">
   <p class="msg" id="omsg"></p>
   <button class="ob pri" id="osave" onclick="save()" disabled>บันทึก</button>
 </div>
@@ -87,7 +88,11 @@ h1{font-size:1.25rem;margin:0 0 2px;color:var(--teal)}
 const SKELETON="<!doctype html>\n"+document.documentElement.outerHTML;
 // ===== ข้อมูลห้องว่าง: "วันที่": จำนวนห้องที่เหลือ (0 = เต็ม) วันที่ไม่ได้ระบุ = ว่างเต็ม DEFAULT_ROOMS =====
 const LINE_ID="@774apjem", DEFAULT_ROOMS=5, LOW_AT=2;
-const AV={"2026-12-24":2,"2026-12-25":1,"2026-12-30":0,"2026-12-31":0,"2027-01-01":0};
+// วางลิงก์ Google Sheets (เผยแพร่เป็น CSV) ตรงนี้ เพื่อให้ห้องว่างอัปเดตอัตโนมัติ เว้นว่างไว้ = ใช้ข้อมูลในไฟล์นี้
+const SHEET_CSV="";
+// วางลิงก์ Web app ของ Google Apps Script ตรงนี้ เพื่อให้แอดมินแก้ห้องว่างจาก #admin ได้ทันที
+const API_URL="https://script.google.com/macros/s/AKfycbxsPUCsuKkx_tpAjcLlO4AvRYHbTMU2TXBXowxUtkeagVXRPbZRxtsUf7J4vc2sHOg/exec";
+const AV={};
 // ===========================================================================================
 const MONTHS=["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
 const DOW=["อา","จ","อ","พ","พฤ","ศ","ส"];
@@ -169,8 +174,20 @@ function renderOwner(){
   const n=nightsList().length;
   $("osel").textContent=n?(b?"ช่วง "+fmt(a)+" ถึง "+fmt(b)+" ("+n+" คืน)":"คืนวันที่ "+fmt(a)):"แตะวันที่ในปฏิทิน แตะวันที่สองเพื่อเลือกเป็นช่วงคืน (ไม่นับวันเช็คเอาท์)";
   $("osave").disabled=!dirty;
+  $("opw").hidden=!API_URL;
 }
 async function save(){
+  if(API_URL){
+    const pw=$("opw").value;if(!pw){$("omsg").textContent="ใส่รหัสผ่านแอดมินก่อน";return}
+    $("omsg").textContent="กำลังบันทึก...";
+    try{
+      const r=await fetch(API_URL,{method:"POST",body:JSON.stringify({password:pw,data:AV})});
+      const j=await r.json();
+      if(j.ok){dirty=false;renderOwner();$("omsg").textContent="บันทึกแล้ว ลูกค้าเห็นข้อมูลใหม่ทันที"}
+      else $("omsg").textContent=j.error==="auth"?"รหัสผ่านไม่ถูกต้อง":"บันทึกไม่สำเร็จ"
+    }catch(e){$("omsg").textContent="บันทึกไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่"}
+    return;
+  }
   const sorted=Object.fromEntries(Object.entries(AV).sort());
   const html=SKELETON.replace(/const AV=\{[^\n]*\};/,()=>"const AV="+JSON.stringify(sorted)+";");
   $("omsg").textContent="กำลังบันทึก...";
@@ -178,10 +195,46 @@ async function save(){
     try{const u=URL.createObjectURL(new Blob([html],{type:"text/html"})),l=document.createElement("a");l.href=u;l.download="index.html";document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);dirty=false;renderOwner();$("omsg").textContent="ดาวน์โหลดไฟล์ index.html ใหม่แล้ว นำไปลากวางทับใน Netlify (Drop new files) เพื่ออัปเดตหน้าลูกค้า"}catch(e2){$("omsg").textContent="บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง"}
   }
 }
+function pd(s){s=(s||"").trim();let y,m,d,t;
+  if(t=s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})$/)){y=+t[1];m=+t[2];d=+t[3]}
+  else if(t=s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})$/)){y=+t[3];d=+t[1];m=+t[2];if(m>12){const x=d;d=m;m=x}}
+  else return null;
+  if(y>2400)y-=543;
+  const r=new Date(y,m-1,d);return r.getMonth()===m-1?r:null}
+async function loadSheet(){
+  if(!SHEET_CSV&&!API_URL)return;
+  try{
+    if(API_URL){
+      const r=await fetch(API_URL+(API_URL.includes("?")?"&":"?")+"t="+Date.now(),{cache:"no-store"});
+      if(!r.ok)throw 0;
+      const j=await r.json();if(!j||typeof j!=="object")throw 0;
+      Object.keys(AV).forEach(k=>delete AV[k]);
+      Object.entries(j).forEach(([k,v])=>{v=parseInt(v,10);if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&!isNaN(v))AV[k]=Math.max(0,Math.min(DEFAULT_ROOMS,v))});
+      render();return;
+    }
+    const r=await fetch(SHEET_CSV+(SHEET_CSV.includes("?")?"&":"?")+"t="+Date.now(),{cache:"no-store"});
+    if(!r.ok)throw 0;
+    const n={};
+    (await r.text()).split(/\r?\n/).forEach(l=>{
+      const c=l.split(",").map(x=>x.replace(/^"|"$/g,"").trim());
+      const s=pd(c[0]);if(!s)return;
+      let e=pd(c[1]),v=parseInt(c[2],10);
+      if(isNaN(v)){if(e)return;v=parseInt(c[1],10)}
+      if(isNaN(v))return;
+      v=Math.max(0,Math.min(DEFAULT_ROOMS,v));
+      let d=new Date(s),i=0;
+      do{n[key(d)]=v;d=addDays(d,1);i++}while(e&&d<=e&&i<800);
+    });
+    Object.keys(AV).forEach(k=>delete AV[k]);Object.assign(AV,n);
+  }catch(e){$("msg").textContent="โหลดข้อมูลห้องว่างล่าสุดไม่ได้ ทางร้านจะยืนยันห้องอีกครั้งทางไลน์"}
+  render();
+}
 async function init(){
   try{const u=await window.claude.use("user");owner=!!u&&((await u.isOwner())||(await u.canEdit()))}catch(e){owner=false}
   if(location.hash==="#admin")owner=true;
+  if(SHEET_CSV&&!API_URL)owner=false;
   render();
+  loadSheet();
 }
 addEventListener("hashchange",()=>{if(location.hash==="#admin"){owner=true;render()}});
 render();
