@@ -11,7 +11,7 @@
 @media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#1d1b19;--card:#2a2724;--ink:#f2ece4;--mute:#b3a898;--teal:#7fb5c2;--on-teal:#14282d;--ok:#1f3a38;--low:#4a3b1c;--full:#34302c;--range:#2d4a52;--err:#e0826b}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Thai","Loma","Sarabun",system-ui,sans-serif;line-height:1.45}
-.wrap{max-width:460px;margin:0 auto;padding:18px 14px 100px}
+.wrap{max-width:460px;margin:0 auto;padding:18px 14px 40px}
 h1{font-size:1.25rem;margin:0 0 2px;color:var(--teal)}
 .sub{color:var(--mute);font-size:.9rem;margin:0 0 14px}
 .card{background:var(--card);border-radius:20px;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.08);margin-top:12px}
@@ -48,48 +48,15 @@ input,textarea,select{width:100%;padding:10px;border-radius:12px;border:1px soli
 .tag{display:inline-block;font-size:.72rem;padding:2px 8px;border-radius:999px;background:var(--ok);color:var(--teal)}
 .bk{border-top:1px dashed var(--tan);padding:10px 0}.bk:first-of-type{border-top:0}
 .acts{display:flex;gap:8px;margin-top:8px}
-.hero{background:linear-gradient(160deg,var(--range),var(--ok));border-radius:0 0 32px 32px;margin:-18px -14px 0;padding:calc(20px + env(safe-area-inset-top,0px)) 18px 20px}
-.who{display:flex;align-items:center;gap:12px}
-.av{width:58px;height:58px;border-radius:50%;background:var(--card);object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:1.7rem;border:3px solid var(--card);flex:none}
-.hi{font-size:.85rem;color:var(--mute)}.shopn{font-size:1.3rem;font-weight:700;color:var(--teal);line-height:1.2}
-.cta-big{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;border:0;border-radius:24px;padding:18px;margin-top:16px;background:var(--teal);color:var(--on-teal);font:inherit;cursor:pointer;box-shadow:0 6px 16px rgba(59,110,122,.3)}
-.cta-big small{display:block;opacity:.85;font-size:.82rem}
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
-.tile{border:0;background:none;font:inherit;color:var(--ink);font-size:.78rem;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;text-decoration:none}
-.tile i{font-style:normal;width:60px;height:60px;border-radius:20px;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:1.65rem;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.sec{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 8px}
-.cats{display:flex;gap:14px;overflow-x:auto;padding-bottom:4px}
-.cat{display:flex;flex-direction:column;align-items:center;font-size:.8rem;gap:4px;flex:none}
-.cat i{font-style:normal;width:68px;height:68px;border-radius:22px;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:2rem;border:2px solid var(--range)}
-.next{background:var(--ok);border-radius:20px;padding:14px;margin-top:16px}
-.bnav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--full);display:flex;justify-content:space-around;padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px));z-index:5}
-.bnav button{border:0;background:none;font:inherit;font-size:.72rem;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;min-width:70px}
-.bnav button.on{color:var(--teal);font-weight:700}.bnav span{font-size:1.35rem;line-height:1}
-.chk{list-style:none;padding:0;margin:8px 0 0}.chk li{padding:8px 0;border-bottom:1px dashed var(--tan)}.chk li:last-child{border:0}
-.tag.ok{background:#d7efdc;color:#256a3a}.tag.wait{background:var(--low);color:#8a5a00}.tag.no{background:var(--full);color:var(--mute)}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <div class="wrap">
-<div id="v-home">
-  <div class="hero">
-    <div class="who"><div class="av" id="h-av">🐱</div><div><div class="hi" id="h-hi">สวัสดีค่ะ</div><div class="shopn" id="h-shop">เหมียวเหมียว เรียวกัง</div></div></div>
-    <button class="cta-big" data-go="book"><span><b style="font-size:1.1rem">จองห้องพักเอง</b><small>เลือกวัน-ห้องว่างเอง ไม่ต้องรอแอดมิน</small></span><span style="font-size:1.5rem">→</span></button>
-  </div>
-  <div class="tiles">
-    <button class="tile" data-go="book"><i>🛏️</i>ห้องพัก</button>
-    <button class="tile" data-go="mine"><i>📅</i>คิวของฉัน</button>
-    <button class="tile" data-go="prep"><i>🎒</i>เตรียมตัว</button>
-    <a class="tile" id="h-chat" href="https://line.me/R/ti/p/@774apjem"><i>💬</i>แชทร้าน</a>
-  </div>
-  <div id="h-next" hidden></div>
-  <div id="h-cats" hidden><div class="sec"><b>🐾 แมวของฉัน</b></div><div class="cats" id="h-catlist"></div></div>
-</div>
-
-<div id="v-book" hidden>
 <h1 id="shop">🐱 จองห้องพัก</h1>
 <p class="sub" id="sub">เลือกวัน เลือกห้อง ชำระเงิน แล้วรอรับการยืนยันทาง LINE</p>
+
+<div id="v-book">
   <div class="card">
     <div class="nav"><button id="prev" aria-label="เดือนก่อน">‹</button><b id="title"></b><button id="next" aria-label="เดือนถัดไป">›</button></div>
     <div class="grid" id="dow"></div><div class="grid" id="days"></div>
@@ -111,30 +78,6 @@ input,textarea,select{width:100%;padding:10px;border-radius:12px;border:1px soli
   </div>
 </div>
 
-<div id="v-mine" hidden>
-  <h1>📅 คิวของฉัน</h1>
-  <div class="card" id="m-ask" hidden>
-    <b>ดูการจองของคุณ</b>
-    <label>เบอร์โทรที่ใช้จอง<input id="m-phone" inputmode="tel" autocomplete="tel"></label>
-    <p class="msg" id="m-msg"></p>
-    <button class="cta" id="m-go">ดูการจอง</button>
-  </div>
-  <div id="m-list"></div>
-</div>
-
-<div id="v-prep" hidden>
-  <h1>🎒 เตรียมตัวก่อนเข้าพัก</h1>
-  <div class="card"><b>สิ่งที่ต้องเตรียมมาด้วย</b>
-    <ul class="chk">
-      <li>💊 ยาที่น้องทานเป็นประจำ (ถ้ามี)</li>
-      <li>🍽️ อาหารของน้อง พร้อมแจ้งปริมาณต่อมื้อ</li>
-      <li>📖 สมุดวัคซีน หรือรูปใบรับรองวัคซีน</li>
-      <li>🧸 ของเล่นหรือของใช้ที่มีกลิ่นคุ้นเคย จะช่วยให้น้องปรับตัวง่ายขึ้น</li>
-    </ul>
-    <p class="note" style="background:var(--low);padding:10px;border-radius:14px;margin-top:12px">🧺 รบกวนพาน้องใส่ตะกร้า/กระเป๋าทุกครั้งที่มาใช้บริการด้วยนะคะ</p>
-  </div>
-</div>
-
 <div id="v-pay" hidden>
   <div class="card">
     <b>ชำระเงิน</b> <span class="tag" id="p-id"></span>
@@ -149,7 +92,7 @@ input,textarea,select{width:100%;padding:10px;border-radius:12px;border:1px soli
   </div>
 </div>
 
-<div id="v-done" hidden><div class="card"><div class="big">ส่งเรียบร้อย ✅</div><p style="text-align:center" id="d-txt"></p><button class="cta" data-go="home">กลับหน้าแรก</button></div></div>
+<div id="v-done" hidden><div class="card"><div class="big">ส่งเรียบร้อย ✅</div><p style="text-align:center" id="d-txt"></p></div></div>
 
 <div id="v-pick" hidden>
   <div class="card"><b>เลือกเวลามารับน้อง</b>
@@ -170,12 +113,6 @@ input,textarea,select{width:100%;padding:10px;border-radius:12px;border:1px soli
 </div>
 </div>
 
-<nav class="bnav" id="bnav" hidden>
-  <button data-go="home" data-n="home"><span>🏠</span>หน้าแรก</button>
-  <button data-go="book" data-n="book"><span>🛏️</span>จองห้อง</button>
-  <button data-go="mine" data-n="mine"><span>📅</span>คิวของฉัน</button>
-</nav>
-
 <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <script>
 // วางลิงก์ Web app ของ Google Apps Script (ลงท้าย /exec)
@@ -191,52 +128,7 @@ const first=new Date(today.getFullYear(),today.getMonth(),1);
 let S={cfg:null,view:new Date(first),a:null,b:null,room:null,opt:"deposit",uid:"",bk:null};
 
 async function api(o){const r=await fetch(API_URL,{method:"POST",body:JSON.stringify(o)});return r.json()}
-function show(v){["home","book","mine","prep","pay","done","pick","admin"].forEach(x=>$("v-"+x).hidden=x!==v);
-  const nav=["home","book","mine","prep"].includes(v);$("bnav").hidden=!nav;
-  document.querySelectorAll("#bnav button").forEach(b=>b.classList.toggle("on",b.dataset.n===(v==="prep"?"home":v)));
-  scrollTo(0,0)}
-function go(v){if(v==="mine")return openMine();if(v==="home")renderHome();show(v)}
-document.addEventListener("click",e=>{const t=e.target.closest("[data-go]");if(t){e.preventDefault();go(t.dataset.go)}});
-const ST_CLS={"ยืนยันแล้ว":"ok","รอชำระ":"wait","รอตรวจสลิป":"wait","ยกเลิก":"no"};
-const lsGet=k=>{try{return localStorage.getItem(k)||""}catch(e){return""}},lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-let MINE=null;
-async function fetchMine(){
-  const phone=lsGet("rg_phone");
-  if(!S.uid&&!phone)return null;
-  const j=await api({action:"mine",userId:S.uid,phone}).catch(()=>({ok:false}));
-  MINE=j.ok?j.list:null;return MINE}
-function renderHome(){
-  $("h-shop").textContent=S.cfg.shop;
-  const L=(MINE||[]).filter(b=>b.status!=="ยกเลิก");
-  const up=L.filter(b=>b.checkout>=key(today)).sort((a,b)=>a.checkin<b.checkin?-1:1)[0];
-  const rn=id=>(S.cfg.rooms.find(r=>r.id===id)||{}).name||id;
-  $("h-next").hidden=!up;
-  if(up)$("h-next").innerHTML=`<div class="next"><b>การจองถัดไป</b> <span class="tag ${ST_CLS[up.status]||""}">${esc(up.status)}</span><br>🐱 ${esc(up.cat)} · ${esc(rn(up.room))}<br><span class="note">${esc(up.checkin)} → ${esc(up.checkout)} (${esc(up.nights)} คืน)</span><div class="acts"><button class="cta sm" data-go="mine">ดูรายละเอียด</button></div></div>`;
-  const cats=[...new Set((MINE||[]).map(b=>b.cat).filter(Boolean))];
-  $("h-cats").hidden=!cats.length;
-  $("h-catlist").innerHTML=cats.map(c=>`<div class="cat"><i>🐱</i>${esc(c)}</div>`).join("");
-}
-async function openMine(){
-  show("mine");$("m-list").innerHTML="";
-  const phone=lsGet("rg_phone");
-  if(!S.uid&&!phone){$("m-ask").hidden=false;$("m-go").onclick=async()=>{
-      const p=$("m-phone").value.replace(/\D/g,"");if(p.length<9)return $("m-msg").textContent="กรอกเบอร์โทรให้ถูกต้อง";
-      lsSet("rg_phone",p);$("m-ask").hidden=true;openMine()};return}
-  $("m-ask").hidden=true;$("m-list").innerHTML='<p class="note">กำลังโหลด...</p>';
-  await fetchMine();renderMine()}
-function renderMine(){
-  const rn=id=>(S.cfg.rooms.find(r=>r.id===id)||{}).name||id;
-  if(MINE===null){$("m-list").innerHTML='<div class="card">โหลดไม่สำเร็จ ลองใหม่อีกครั้ง</div>';return}
-  if(!MINE.length){$("m-list").innerHTML='<div class="card">ยังไม่พบการจองจากเบอร์นี้ <button class="cta" data-go="book">จองห้องพัก</button></div>';return}
-  $("m-list").innerHTML=MINE.map(b=>{
-    const pay=b.status==="รอชำระ"?`<button class="cta sm" data-pay="${esc(b.id)}">ชำระเงิน / แนบสลิป</button>`:"";
-    const pk=b.status==="ยืนยันแล้ว"&&b.checkout>=key(today)?`<button class="cta sm" data-pick="${esc(b.id)}">${b.pickup?"เปลี่ยนเวลารับน้อง ("+esc(b.pickup)+")":"เลือกเวลารับน้อง"}</button>`:"";
-    return `<div class="card"><b>🐱 ${esc(b.cat)}</b> <span class="tag ${ST_CLS[b.status]||""}">${esc(b.status)}</span><br>
-    <span class="note">รหัส ${esc(b.id)}<br>${esc(rn(b.room))} · ${esc(b.checkin)} → ${esc(b.checkout)} (${esc(b.nights)} คืน)<br>รวม ${esc(b.total)} บาท · ชำระ ${esc(b.due)} บาท (${b.option==="full"?"เต็มจำนวน":"มัดจำ"})</span>
-    <div class="acts">${pay}${pk}</div></div>`}).join("");
-  document.querySelectorAll("[data-pay]").forEach(x=>x.onclick=()=>{const b=MINE.find(k=>k.id===x.dataset.pay);
-    S.bk={id:b.id,due:+b.due,total:+b.total};showPay(b.id,+b.due,+b.total,rn(b.room)+" · "+b.checkin+" ถึง "+b.checkout)});
-  document.querySelectorAll("[data-pick]").forEach(x=>x.onclick=()=>initPick(x.dataset.pick))}
+function show(v){["book","pay","done","pick","admin"].forEach(x=>$("v-"+x).hidden=x!==v)}
 function param(k){let p=new URLSearchParams(location.search).get(k);if(p)return p;
   const st=new URLSearchParams(location.search).get("liff.state");if(st)return new URLSearchParams(st.replace(/^\/?\??/,"")).get(k);return null}
 
@@ -292,15 +184,15 @@ $("go").onclick=async()=>{
   $("go").disabled=true;m.textContent="กำลังจอง...";
   try{const j=await api({action:"create",room:S.room,checkin:key(S.a),checkout:key(S.b),name,phone,cat,note:$("f-note").value,option:S.opt,userId:S.uid});
     if(!j.ok){m.textContent=j.error==="full"?"ห้องเต็มแล้ว กรุณาเลือกวันหรือห้องใหม่":(j.error||"จองไม่สำเร็จ");if(j.error==="full")await load();$("go").disabled=false;return}
-    S.bk=j;const r0=S.cfg.rooms.find(x=>x.id===S.room);showPay(j.id,j.due,j.total,r0.name+" · "+fmt(S.a)+" ถึง "+fmt(S.b));fetchMine()}catch(e){m.textContent="เชื่อมต่อไม่สำเร็จ ลองใหม่อีกครั้ง";$("go").disabled=false}
+    S.bk=j;showPay(j)}catch(e){m.textContent="เชื่อมต่อไม่สำเร็จ ลองใหม่อีกครั้ง";$("go").disabled=false}
 };
-function showPay(id,due,total,sum){
-  const j={id,due,total};$("sendslip").disabled=false;$("pmsg").textContent="";
+function showPay(j){
+  const r=S.cfg.rooms.find(x=>x.id===S.room);
   $("p-id").textContent="รหัส "+j.id;$("p-due").textContent=j.due.toLocaleString()+" บาท";
-  $("p-sum").textContent=sum+" · รวมทั้งหมด "+j.total.toLocaleString()+" บาท";
+  $("p-sum").textContent=r.name+" · "+fmt(S.a)+" ถึง "+fmt(S.b)+" · รวมทั้งหมด "+j.total.toLocaleString()+" บาท";
   $("p-acc").textContent="พร้อมเพย์: "+S.cfg.pp+" ("+S.cfg.ppName+")";
   try{const q=qrcode(0,"M");q.addData(ppPayload(S.cfg.pp,j.due));q.make();$("qr").innerHTML=q.createSvgTag(5,2)}catch(e){$("qr").textContent="แสดง QR ไม่ได้ โอนไปที่พร้อมเพย์ด้านล่าง"}
-  show("pay");
+  show("pay");scrollTo(0,0);
 }
 function compress(f){return new Promise((res,rej)=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,1100/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",.72).split(",")[1])};im.onerror=rej;im.src=u})}
 $("sendslip").onclick=async()=>{
@@ -349,10 +241,7 @@ async function init(){
   $("shop").textContent="🐱 จองห้องพัก "+S.cfg.shop;
   try{if(S.cfg.liffId&&window.liff){await liff.init({liffId:S.cfg.liffId});if(!liff.isLoggedIn()){liff.login();return}S.uid=(await liff.getProfile()).userId}}catch(e){}
   const pk=param("pickup");if(pk){initPick(pk);return}
-  await fetchMine();renderHome();
-  try{if(S.uid&&window.liff){const p=await liff.getProfile();$("h-hi").textContent="สวัสดี, "+p.displayName;
-    if(p.pictureUrl)$("h-av").innerHTML='<img class="av" style="border:0" src="'+esc(p.pictureUrl)+'" alt="">'}}catch(e){}
-  show(location.hash==="#book"||param("book")?"book":"home");
+  show("book");
 }
 init();
 </script>
