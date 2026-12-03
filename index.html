@@ -483,6 +483,7 @@ input,textarea,select{width:100%;padding:11px;border-radius:14px;border:1px soli
   </div>
   <div class="tabs" id="a-tabs" hidden></div>
   <div class="card" id="a-list" hidden></div>
+  <div class="pg" id="a-new" hidden></div>
   <div class="pg" id="a-cal" hidden></div>
   <div class="pg" id="a-dash" hidden></div>
   <div class="card" id="a-pts" hidden></div>
@@ -641,6 +642,7 @@ function renderHome(){
 
 // ===== รายการห้อง =====
 const IC={
+ plus:'<path d="M12 5v14M5 12h14"/>',
  cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
  chart:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
  star:'<path d="m12 3.2 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6-4.5-4.2 6.1-.8z"/>',
@@ -938,7 +940,7 @@ function initPick(id){
 
 // ===== แอดมิน (ภาษาไทยเท่านั้น) =====
 let A_PW="";
-const A_NAV=[["list","การจอง","list"],["cal","ปฏิทินห้อง","cal"],["dash","สรุปรายได้","chart"],["pts","แต้มสะสม","star"],["rooms","จัดการห้อง","bed"],["promo","โปรโมชั่น/คูปอง","tag"],["line","เชื่อมต่อ LINE","chk"]];
+const A_NAV=[["list","การจอง","list"],["new","เพิ่มการจอง","plus"],["cal","ปฏิทินห้อง","cal"],["dash","สรุปรายได้","chart"],["pts","แต้มสะสม","star"],["rooms","จัดการห้อง","bed"],["promo","โปรโมชั่น/คูปอง","tag"],["line","เชื่อมต่อ LINE","chk"]];
 function initAdmin(){show("admin");document.body.classList.add("adm");$("a-load").onclick=loadAdmin;
   $("a-pw").addEventListener("keydown",e=>{if(e.key==="Enter")loadAdmin()});
   $("a-tabs").innerHTML=`<div class="sb-h"><img src="${(document.querySelector('img.lg')||{}).src||''}" alt=""><div><b>${esc((S.cfg&&S.cfg.shop)||"เหมียวเหมียว เรียวกัง")}</b><small>ระบบหลังบ้าน</small></div></div>`+
@@ -953,7 +955,7 @@ async function loadAdmin(){
   if(!j.ok){m.textContent=j.error==="auth"?"รหัสผ่านไม่ถูกต้อง":"โหลดไม่สำเร็จ";return}
   const firstTime=!A_PW;A_PW=pw;A_ROOMS=j.rooms||[];A_LIST=j.list||[];A_CLOSED=j.closed||[];A_PADJ=j.padj||[];m.textContent="";$("a-tabs").hidden=false;$("a-login").hidden=true;document.body.classList.add("in");
   {const w=A_LIST.filter(b=>b.status==="รอตรวจสลิป").length,bd=document.querySelector('#a-tabs [data-at=list] .bdg');if(bd){bd.hidden=!w;bd.textContent=w}}
-  await load();renderAdminList();renderAdminRooms();renderAdminCal();renderAdminDash();renderAdminPts();renderAdminPromo();
+  await load();renderAdminList();if(!$("an-name")||!$("an-name").value.trim())renderAdminNew();renderAdminRooms();renderAdminCal();renderAdminDash();renderAdminPts();renderAdminPromo();
   if(firstTime)adminTab("list")
 }
 let A_PADJ=[],A_ROOMS=[],A_LIST=[],A_CLOSED=[],A_CAL={room:"",ym:"",sel:""},A_OPEN="";
@@ -1050,6 +1052,48 @@ function renderAdminDash(){
   $("ds-p").onclick=()=>{A_D.ym=ymd(new Date(Y,M-2,1)).slice(0,7);renderAdminDash()};$("ds-n").onclick=()=>{A_D.ym=ymd(new Date(Y,M,1)).slice(0,7);renderAdminDash()};
   $("ds-cal").onclick=()=>{A_CAL.ym=A_D.ym;renderAdminCal();adminTab("cal")};
   box.querySelectorAll(".mc").forEach(b=>b.onclick=()=>{A_CAL.room=b.dataset.r;A_CAL.sel=b.dataset.d;A_CAL.ym=A_D.ym;renderAdminCal();adminTab("cal")})}
+
+// ----- เพิ่มการจองแทนลูกค้า (โทรมา / walk-in) -----
+function dayList(a,b){const r=[];if(!a||!b||b<=a)return r;let[y,m,d]=a.split("-").map(Number);for(let i=0;i<400;i++){const s=ymd(new Date(y,m-1,d+i));if(s>=b)break;r.push(s)}return r}
+function renderAdminNew(pre,msg){
+  pre=pre||{};const box=$("a-new"),rs=A_ROOMS;
+  if(!rs.length){box.innerHTML="<div class='pn c12'><p class='note'>ยังไม่มีห้อง เพิ่มได้ที่แท็บ จัดการห้อง</p></div>";return}
+  const dep=(S.cfg&&S.cfg.deposit)||50,v=k=>esc(pre[k]==null?"":pre[k]),rid=pre.room&&rs.some(r=>r.id===pre.room)?pre.room:(rs.find(r=>r.active)||rs[0]).id;
+  box.innerHTML=`<div class="pn c8"><b class="h2">เพิ่มการจอง (ลูกค้าโทรมา / มาที่ร้าน)</b><p class="note">กรอกข้อมูลแทนลูกค้า ระบบจะเช็กห้องว่าง คิดราคา และบันทึกเหมือนการจองปกติ ถ้าลูกค้าเคยจองผ่าน LINE ด้วยเบอร์เดียวกัน จะส่งการ์ดยืนยันไปทาง LINE ให้ด้วย</p>
+    ${msg?`<p class="msg good">${esc(msg)}</p>`:""}
+    <div class="g2"><label>ชื่อลูกค้า *<input id="an-name" maxlength="80" value="${v("name")}"></label><label>เบอร์โทร<input id="an-phone" inputmode="tel" maxlength="20" value="${v("phone")}"></label></div>
+    <div class="g2"><label>ชื่อน้องแมว<input id="an-cat" maxlength="80" placeholder="เช่น มะลิ, ชาม" value="${v("cat")}"></label><label>จำนวนแมว<select id="an-nc"></select></label></div>
+    <label>ห้อง<select id="an-room">${rs.map(r=>`<option value="${esc(r.id)}" ${r.id===rid?"selected":""}>${esc(r.name)} — ${esc(r.price)} บาท/คืน${r.active?"":" (ปิดรับ)"}</option>`).join("")}</select></label>
+    <div class="g2"><label>เช็คอิน<input type="date" id="an-in" value="${v("checkin")}"></label><label>เช็คเอาท์<input type="date" id="an-out" value="${v("checkout")}"></label></div>
+    <div class="g2"><label>ช่องทางที่ลูกค้าติดต่อ<select id="an-via"><option>โทรศัพท์</option><option>Walk-in</option><option>LINE แชท</option><option>อื่นๆ</option></select></label>
+    <label>สถานะ<select id="an-st"><option value="ยืนยันแล้ว">ยืนยันแล้ว (ลูกค้าชำระแล้ว)</option><option value="รอชำระ">รอชำระ (รอลูกค้าโอน)</option></select></label></div>
+    <div class="g2"><label>รูปแบบชำระ<select id="an-opt"><option value="deposit">มัดจำ ${dep}%</option><option value="full">เต็มจำนวน</option></select></label><label>ส่วนลด (บาท)<input id="an-disc" type="number" min="0" inputmode="numeric" placeholder="0"></label></div>
+    <label>หมายเหตุ<input id="an-note" maxlength="300" placeholder="เช่น ฝากยา / ขอรับน้องช่วงเย็น"></label>
+    <p class="msg" id="an-m"></p><div class="acts"><button class="cta sm" id="an-go">บันทึกการจอง</button><button class="cta sm line" id="an-clr">ล้างฟอร์ม</button></div></div>
+  <div class="pn c4"><b class="h2">สรุปราคา</b><div id="an-sum"></div></div>`;
+  const room=()=>rs.find(r=>r.id===$("an-room").value),extraPer=(S.cfg&&S.cfg.extraPer)||"night";
+  const syncNc=()=>{const mx=Math.max(1,parseInt(room().maxCats,10)||1),cur=+$("an-nc").value||1;$("an-nc").innerHTML=Array.from({length:mx},(_,i)=>`<option value="${i+1}">${i+1} ตัว</option>`).join("");$("an-nc").value=Math.min(cur,mx)};
+  const calc=()=>{const r=room(),ns=dayList($("an-in").value,$("an-out").value),n=ns.length,nc=+$("an-nc").value||1,inc=Math.max(1,parseInt(r.incCats,10)||1),gross=r.price*n,
+      extra=Math.max(0,nc-inc)*(+r.extraCat||0)*(extraPer==="stay"?1:n),disc=Math.max(0,Math.min(gross,Math.round(+$("an-disc").value||0))),total=gross-disc+extra,due=$("an-opt").value==="full"?total:Math.round(total*dep/100),
+      full=ns.filter(d=>{const u=calUse(r.id,d);return u.n+u.c>=u.count});return{r,ns,n,nc,gross,extra,disc,total,due,full}};
+  const sum=()=>{const c=calc();$("an-sum").innerHTML=c.n?`<div class="tr"><span>ห้องพัก ${c.n} คืน × ${money(c.r.price)}</span><span>฿${money(c.gross)}</span></div>${c.extra?`<div class="tr"><span>ค่าแมวเพิ่ม (${c.nc} ตัว)</span><span>฿${money(c.extra)}</span></div>`:""}${c.disc?`<div class="tr"><span>ส่วนลด</span><span>−฿${money(c.disc)}</span></div>`:""}
+    <div class="tr"><span><b>ยอดรวม</b></span><span style="font-size:1.1rem">฿${money(c.total)}</span></div><div class="tr"><span>ต้องชำระ (${$("an-opt").value==="full"?"เต็มจำนวน":"มัดจำ"})</span><span>฿${money(c.due)}</span></div>
+    <p class="${c.full.length?"msg":"msg good"}" style="margin-top:10px">${c.full.length?`⚠️ ห้องเต็มหรือปิดรับ ${c.full.length} คืน (${c.full.slice(0,3).map(thDate).join(", ")}${c.full.length>3?"...":""}) บันทึกได้ แต่ต้องยืนยันจองเกิน`:"✅ ห้องว่างทุกคืน"}</p>`:`<p class="note">เลือกวันเข้าพักและวันออกเพื่อดูราคา</p>`};
+  syncNc();sum();
+  ["an-room"].forEach(i=>$(i).onchange=()=>{syncNc();sum()});["an-in","an-out","an-nc","an-opt"].forEach(i=>$(i).onchange=sum);$("an-disc").oninput=sum;
+  $("an-in").onchange=()=>{if($("an-in").value&&(!$("an-out").value||$("an-out").value<=$("an-in").value)){const[y,m,d]=$("an-in").value.split("-").map(Number);$("an-out").value=ymd(new Date(y,m-1,d+1))}sum()};
+  $("an-clr").onclick=()=>renderAdminNew();
+  $("an-go").onclick=async()=>{const m=$("an-m");m.className="msg";const c=calc();
+    if(!$("an-name").value.trim()){m.textContent="ใส่ชื่อลูกค้าก่อน";return}if(!c.n){m.textContent="เลือกวันเช็คอินและเช็คเอาท์ให้ถูกต้อง";return}
+    const o={action:"admin_create",password:A_PW,name:$("an-name").value,phone:$("an-phone").value,cat:$("an-cat").value,ncats:$("an-nc").value,room:$("an-room").value,checkin:$("an-in").value,checkout:$("an-out").value,
+      via:$("an-via").value,status:$("an-st").value,option:$("an-opt").value,discount:$("an-disc").value,note:$("an-note").value};
+    if(c.full.length&&!confirm("ห้องเต็มหรือปิดรับ "+c.full.length+" คืน ต้องการจองเกินจำนวนห้องหรือไม่?"))return;
+    if(c.full.length)o.force=true;
+    $("an-go").disabled=true;m.className="msg good";m.textContent="กำลังบันทึก...";
+    const j=await api(o).catch(()=>({ok:false}));
+    if(j.ok){await loadAdmin();renderAdminNew(null,"บันทึกแล้ว ✅ รหัสจอง "+j.id+" ยอดรวม ฿"+money(j.total)+(j.line?" · ส่งการ์ดทาง LINE แล้ว":""))}
+    else{m.className="msg";m.textContent=j.error==="full"?"ห้องเต็ม กรุณาลองอีกครั้ง":(j.error||"บันทึกไม่สำเร็จ");$("an-go").disabled=false}};
+}
 
 // ----- เชื่อมต่อ LINE -----
 async function renderAdminLine(test){
@@ -1202,7 +1246,8 @@ function renderAdminCal(){
   dd.innerHTML=`<b class="h2">${esc(thDate(ds))} · ${esc(room.name)}</b><div class="note">จองแล้ว ${u.n} · ปิดรับ ${Math.min(u.c,u.count)} · ทั้งหมด ${u.count} ห้อง</div>
     ${bks.map(b=>`<div class="note" style="margin-top:6px;color:var(--ink)">🐱 <b>${esc(b.name)}</b> (${esc(b.cat)}) · ${esc(b.checkin)} → ${esc(b.checkout)} <span class="tag ${b.status==="ยืนยันแล้ว"?"ok":"wait"}">${esc(b.status)}</span></div>`).join("")||"<div class='note' style='margin-top:6px'>ไม่มีการจองในคืนนี้</div>"}
     ${cls.map(x=>`<div class="note" style="margin-top:6px">⛔ ปิดรับ${x.room==="*"?"ทุกห้อง":""}${x.qty?" "+esc(x.qty)+" ห้อง":""}${x.note?" · "+esc(x.note):""}</div>`).join("")}
-    <div class="acts"><button class="cta sm" id="cd-c">ปิดรับคืนนี้ (${esc(room.name)})</button>${cls.length?`<button class="cta sm line" id="cd-o">เปิดรับคืนนี้</button>`:""}</div>`;
+    <div class="acts"><button class="cta sm line" id="cd-n">+ เพิ่มการจองห้องนี้</button><button class="cta sm" id="cd-c">ปิดรับคืนนี้ (${esc(room.name)})</button>${cls.length?`<button class="cta sm line" id="cd-o">เปิดรับคืนนี้</button>`:""}</div>`;
+  $("cd-n").onclick=()=>{const nx=ymd(new Date(+ds.slice(0,4),+ds.slice(5,7)-1,+ds.slice(8)+1));renderAdminNew({room:room.id,checkin:ds,checkout:nx});adminTab("new")};
   $("cd-c").onclick=async e=>{e.target.disabled=true;await api({action:"admin_close",password:A_PW,room:room.id,from:ds,to:ds,note:"",qty:""}).catch(()=>{});await loadAdmin();adminTab("cal")};
   const o=$("cd-o");if(o)o.onclick=async e=>{e.target.disabled=true;for(const x of cls)await api({action:"admin_close",password:A_PW,room:x.room,from:ds,to:ds,open:true}).catch(()=>{});await loadAdmin();adminTab("cal")}
 }
