@@ -177,6 +177,21 @@ input,textarea,select{width:100%;padding:11px;border-radius:14px;border:1px soli
 .amen .al div{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:.84rem;color:var(--navy)}
 .amen .al svg{width:20px;height:20px;flex:none;color:var(--navy)}
 @media(max-width:360px){.rc{grid-template-columns:30% minmax(0,1fr)}.rc .rt{grid-column:1/-1;flex-direction:row;align-items:center}.rc .pbx{text-align:left}}
+
+/* ---- services / profile extras ---- */
+.svc{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;background:#fff;border-radius:26px;padding:16px;margin-top:12px;box-shadow:0 3px 14px rgba(45,67,115,.09);cursor:pointer;color:var(--ink);font:inherit}
+.svc .si{width:52px;height:52px;border-radius:18px;background:#eef2fb;color:var(--navon);display:flex;align-items:center;justify-content:center;flex:none}
+.svc .si svg{width:28px;height:28px}
+.svc .st{flex:1;min-width:0}.svc .st b{display:block;font-size:1.05rem;color:var(--navy)}.svc .st small{display:block;color:var(--mute);font-size:.8rem;margin-top:2px}
+.svc .ar{color:var(--navon);font-size:1.3rem;flex:none}
+.ln{list-style:none;padding:0;margin:0}.ln li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line)}.ln li:last-child{border:0}.ln li svg{width:20px;height:20px;flex:none;color:var(--navon);margin-top:1px}
+.pc .lb2{display:block;font-size:.8rem;color:var(--mute);margin:10px 0 0}
+.pc input.ptemper,.pc textarea.pcare{margin:4px 0 0}
+.pc .rc2{display:flex;gap:8px;margin-top:4px}
+.pc .vrow{display:flex;align-items:center;gap:10px;margin-top:4px;flex-wrap:wrap}
+.pc .vbtn{display:inline-block;margin:0;border:1px dashed var(--navon);color:var(--navon);border-radius:999px;padding:8px 14px;font-size:.84rem;font-weight:600;cursor:pointer;background:#fff}
+.pc .vbtn input{display:none}
+.pc .vok{font-size:.82rem;color:#2b7a45}.pc .vno{font-size:.82rem;color:var(--mute)}
 /* ---- lightbox, chips, profile ---- */
 #lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}
 #lb img{max-width:100%;max-height:100%;border-radius:12px}
@@ -303,12 +318,30 @@ input,textarea,select{width:100%;padding:11px;border-radius:14px;border:1px soli
 </div>
 
 <!-- ===== ข้อมูลของฉัน ===== -->
+<!-- ===== บริการ ===== -->
+<div id="v-services" hidden>
+  <h1 data-i18n="svc_h"></h1>
+  <p class="sub" data-i18n="svc_sub"></p>
+  <div id="svc-list"></div>
+</div>
+<div id="v-shuttle" hidden>
+  <button class="cta sm no" data-go="services" data-i18n="back"></button>
+  <h1 style="margin-top:12px" data-i18n="svc2"></h1>
+  <div class="card" id="sh-body"></div>
+</div>
+<div id="v-rules" hidden>
+  <button class="cta sm no" data-go="services" data-i18n="back"></button>
+  <h1 style="margin-top:12px" data-i18n="svc3"></h1>
+  <div class="card" id="ru-body"></div>
+</div>
+
 <div id="v-profile" hidden>
   <h1 data-i18n="prof_h"></h1>
   <p class="sub" data-i18n="prof_sub"></p>
   <div class="card">
     <label style="margin-top:0"><span data-i18n="f_name"></span><input id="pf-name" autocomplete="name"></label>
     <label><span data-i18n="f_phone"></span><input id="pf-phone" inputmode="tel" autocomplete="tel"></label>
+    <label><span data-i18n="f_phone2"></span><input id="pf-phone2" inputmode="tel" autocomplete="off"></label>
     <div class="sec" style="margin:16px 0 0"><b data-i18n="my_cats"></b></div>
     <div id="pf-cats"></div>
     <button class="cta no" id="pf-add" data-i18n="add_cat"></button>
@@ -368,7 +401,7 @@ input,textarea,select{width:100%;padding:11px;border-radius:14px;border:1px soli
 
 <nav class="bnav" id="bnav" hidden>
   <button data-go="home" data-n="home"><svg class="ic2 sf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 3.5 20.5 11V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z"/></svg><i data-i18n="n_home"></i></button>
-  <button data-go="rooms" data-n="rooms"><svg class="ic2 sf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3-8.7 8.7z"/><circle cx="8" cy="8" r="1.4"/></svg><i data-i18n="n_service"></i></button>
+  <button data-go="services" data-n="services"><svg class="ic2 sf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3-8.7 8.7z"/><circle cx="8" cy="8" r="1.4"/></svg><i data-i18n="n_service"></i></button>
   <button data-go="mine" data-n="mine"><svg class="ic2 sh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17M9 15l2 2 4-4"/></svg><i data-i18n="n_mine"></i></button>
   <button data-go="promo" data-n="promo"><svg class="ic2 sf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v7.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V12M12 8v12.5M12 8c-1.6-4-5.5-3.6-4.6-1.2.5 1.3 2.6 1.3 4.6 1.2zm0 0c1.6-4 5.5-3.6 4.6-1.2-.5 1.3-2.6 1.3-4.6 1.2z"/></svg><i data-i18n="n_promo"></i></button>
   <button data-go="points" data-n="points"><svg class="ic2 sf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.2 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8z"/></svg><i data-i18n="n_points"></i></button>
@@ -391,7 +424,7 @@ th:{hello:"สวัสดีค่ะ",hi:"สวัสดี, {n}",cta:"จอ
  n_home:"หน้าแรก",n_service:"บริการ",n_mine:"คิวของฉัน",n_promo:"โปรโมชั่น",n_points:"แต้มสะสม",
  next_b:"การจองถัดไป",detail:"ดูรายละเอียด",no_cat:"ยังไม่มีข้อมูลแมว กดเพื่อเพิ่ม",male:"♂ ชาย",female:"♀ หญิง",
  pts_h:"แต้มสะสมของคุณ",pts_u:"แต้ม",pts_rule:"ทุก 100 บาท = 1 แต้ม",pts_hist:"ประวัติการได้รับแต้ม",pts_none:"ยังไม่มีแต้ม เริ่มสะสมเมื่อการจองได้รับการยืนยัน",pts_note:"แต้มคิดจากยอดการจองที่ร้านยืนยันแล้ว ร้านจะแจ้งสิทธิ์การแลกแต้มให้ทราบภายหลัง",
- rooms_h:"ห้องพัก",size_l:"ขนาดห้อง",f_ncat:"จำนวนแมวที่เข้าพัก",nc_n:"{n} ตัว",nc_hint:"แมวตัวที่ {k} เพิ่ม {x} บาท{u}",nc_u_night:"/คืน",nc_u_stay:"/การเข้าพัก",s_extra:"ค่าแมวเพิ่ม {n} ตัว",pets_l:"แนะนำ {n} ตัว",rooms_sub:"ดูแลน้องแมวด้วยความใส่ใจ เหมือนอยู่บ้านเลยนะ",all:"ทั้งหมด",from:"เริ่มต้น",per_night:"/ คืน",book_it:"จองเลย →",amen_h:"สิ่งอำนวยความสะดวก",no_rooms:"ยังไม่มีห้องในหมวดนี้",photos:"{n} รูป",
+ rooms_h:"ห้องพัก",size_l:"ขนาดห้อง",svc_h:"บริการ",svc_sub:"เลือกบริการที่ต้องการ",svc1:"รับฝากน้องแมว",svc1s:"เลือกห้องและวันเข้าพัก จองได้เลย",svc2:"บริการรับส่งน้องแมว",svc2s:"ดูรายละเอียดและสอบถามบริการ",svc3:"กฎการฝากน้อง",svc3s:"ข้อควรรู้ก่อนพาน้องมาฝาก",svc_none:"ทางร้านจะอัปเดตรายละเอียดเร็วๆ นี้ สอบถามได้ทางแชทร้านค่ะ",svc_chat:"💬 สอบถามทางแชท",back:"‹ กลับ",rules_prep:"สิ่งที่ต้องเตรียมมาด้วย",f_phone2:"เบอร์สำรอง (ญาติ/คนใกล้ชิด ใช้ติดต่อกรณีติดต่อเจ้าของไม่ได้)",temper_l:"นิสัยน้องคร่าวๆ",temper_ph:"เช่น ขี้อาย ชอบอยู่เงียบๆ กลัวเสียงดัง",care_l:"ต้องดูแลเป็นพิเศษไหม (เช่น ให้ยา)",care_no:"ไม่ต้อง",care_yes:"ต้อง",care_ph:"เช่น ยาชื่ออะไร วันละกี่ครั้ง ก่อน/หลังอาหาร หรืออาการที่ต้องระวัง",vacc_l:"สมุดวัคซีน",vacc_up:"📷 อัปโหลดรูปสมุดวัคซีน",vacc_re:"📷 เปลี่ยนรูป",vacc_ok:"✅ อัปโหลดแล้ว",vacc_none:"ยังไม่ได้อัปโหลด",vacc_note:"รูปสมุดวัคซีนร้านเท่านั้นที่เห็น (ถ่ายหน้าที่มีรายการวัคซีนให้ชัด)",e_load3:"โหลดข้อมูลห้องไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่",retry:"ลองใหม่",f_ncat:"จำนวนแมวที่เข้าพัก",nc_n:"{n} ตัว",nc_hint:"แมวตัวที่ {k} เพิ่ม {x} บาท{u}",nc_u_night:"/คืน",nc_u_stay:"/การเข้าพัก",s_extra:"ค่าแมวเพิ่ม {n} ตัว",pets_l:"แนะนำ {n} ตัว",rooms_sub:"ดูแลน้องแมวด้วยความใส่ใจ เหมือนอยู่บ้านเลยนะ",all:"ทั้งหมด",from:"เริ่มต้น",per_night:"/ คืน",book_it:"จองเลย →",amen_h:"สิ่งอำนวยความสะดวก",no_rooms:"ยังไม่มีห้องในหมวดนี้",photos:"{n} รูป",
  book_h:"🐱 เลือกวันเข้าพัก",chg_room:"เปลี่ยนห้อง",price_n:"{p} บาท/คืน",
  tap_in:"แตะวันเช็คอิน แล้วแตะวันเช็คเอาท์",in_:"เช็คอิน {a} แตะวันเช็คเอาท์",range:"{a} ถึง {b} ({n} คืน)",full_day:"เต็ม",range_full:"ช่วงนี้มีคืนที่ห้องเต็ม เลือกช่วงอื่น",
  guest:"ข้อมูลผู้จอง",f_name:"ชื่อผู้จอง",f_phone:"เบอร์โทร",f_cat:"ชื่อน้องแมว (และจำนวน)",f_note:"หมายเหตุ (โรคประจำตัว/อาหาร ถ้ามี)",f_code:"โค้ดส่วนลด (ถ้ามี)",apply:"ใช้โค้ด",code_ok:"ใช้โค้ดแล้ว ลด {d} บาท ✅",code_bad:"โค้ดไม่ถูกต้องหรือหมดอายุ",
@@ -419,7 +452,7 @@ en:{hello:"Hello",hi:"Hello, {n}",cta:"Book a room",cta_sub:"Choose your room an
  n_home:"Home",n_service:"Services",n_mine:"My bookings",n_promo:"Promotions",n_points:"Points",
  next_b:"Next booking",detail:"Details",no_cat:"No cat info yet, tap to add",male:"♂ Male",female:"♀ Female",
  pts_h:"Your points",pts_u:"pts",pts_rule:"Every 100 THB = 1 point",pts_hist:"Points history",pts_none:"No points yet. You earn points once a booking is confirmed.",pts_note:"Points are based on bookings confirmed by the shop. Redemption details will be announced later.",
- rooms_h:"Rooms",size_l:"Size",f_ncat:"Number of cats",nc_n:"{n} cat(s)",nc_hint:"Cat #{k}: +{x} baht{u}",nc_u_night:" / night",nc_u_stay:" / stay",s_extra:"Extra for {n} more cat(s)",pets_l:"Recommended: {n} cat(s)",rooms_sub:"Caring for your cat like home",all:"All",from:"From",per_night:"/ night",book_it:"Book →",amen_h:"Facilities",no_rooms:"No rooms in this category",photos:"{n} photos",
+ rooms_h:"Rooms",size_l:"Size",svc_h:"Services",svc_sub:"Choose a service",svc1:"Cat boarding",svc1s:"Pick a room and dates to book",svc2:"Pick-up & drop-off service",svc2s:"Details and enquiries",svc3:"Boarding rules",svc3s:"Good to know before you bring your cat",svc_none:"We will update the details soon. Please ask us in chat.",svc_chat:"💬 Ask in chat",back:"‹ Back",rules_prep:"Please bring",f_phone2:"Backup phone (relative/friend, in case we cannot reach you)",temper_l:"Personality",temper_ph:"e.g. shy, likes quiet, scared of loud noise",care_l:"Needs special care? (e.g. medicine)",care_no:"No",care_yes:"Yes",care_ph:"e.g. medicine name, times per day, before/after meals, or things to watch for",vacc_l:"Vaccine book",vacc_up:"📷 Upload vaccine book photo",vacc_re:"📷 Change photo",vacc_ok:"✅ Uploaded",vacc_none:"Not uploaded yet",vacc_note:"Only the shop can see this photo (please make the vaccine page clear)",e_load3:"Could not load rooms. Please check your connection and try again.",retry:"Retry",f_ncat:"Number of cats",nc_n:"{n} cat(s)",nc_hint:"Cat #{k}: +{x} baht{u}",nc_u_night:" / night",nc_u_stay:" / stay",s_extra:"Extra for {n} more cat(s)",pets_l:"Recommended: {n} cat(s)",rooms_sub:"Caring for your cat like home",all:"All",from:"From",per_night:"/ night",book_it:"Book →",amen_h:"Facilities",no_rooms:"No rooms in this category",photos:"{n} photos",
  book_h:"🐱 Choose your dates",chg_room:"Change room",price_n:"{p} THB/night",
  tap_in:"Tap check-in, then tap check-out",in_:"Check-in {a}, now tap check-out",range:"{a} to {b} ({n} nights)",full_day:"Full",range_full:"Some nights in this range are full. Pick other dates.",
  guest:"Guest details",f_name:"Your name",f_phone:"Phone number",f_cat:"Cat name(s)",f_note:"Notes (health / food, if any)",f_code:"Discount code (optional)",apply:"Apply",code_ok:"Code applied, {d} THB off ✅",code_bad:"Invalid or expired code",
@@ -453,18 +486,18 @@ const fmtS=s=>{const m=String(s||"").match(/^(\d{4})-(\d{2})-(\d{2})$/);return m
 const today=new Date();today.setHours(0,0,0,0);
 const first=new Date(today.getFullYear(),today.getMonth(),1);
 let S={cfg:null,view:new Date(first),a:null,b:null,room:null,opt:"deposit",uid:"",bk:null,name:"",cur:"home",rc:"all",pc:"all",coupon:null};
-let P={name:"",phone:"",cats:[]},MINE=null;
+let P={name:"",phone:"",phone2:"",cats:[]},MINE=null;
 
 async function api(o){const r=await fetch(API_URL,{method:"POST",body:JSON.stringify(o)});return r.json()}
-const VIEWS=["home","rooms","book","mine","promo","points","profile","prep","pay","done","pick","admin"],NAVV=["home","rooms","book","mine","promo","points","profile","prep"];
-const NAVMAP={book:"rooms",prep:"home",profile:"home"};
+const VIEWS=["home","services","shuttle","rules","rooms","book","mine","promo","points","profile","prep","pay","done","pick","admin"],NAVV=["home","services","shuttle","rules","rooms","book","mine","promo","points","profile","prep"];
+const NAVMAP={rooms:"services",book:"services",shuttle:"services",rules:"services",prep:"home",profile:"home"};
 function show(v){S.cur=v;VIEWS.forEach(x=>$("v-"+x).hidden=x!==v);
   $("bnav").hidden=!NAVV.includes(v);
   const m=NAVMAP[v]||v;
   document.querySelectorAll("#bnav button").forEach(b=>b.classList.toggle("on",b.dataset.n===m));scrollTo(0,0)}
 function go(v){
   if(v==="mine")return openMine();
-  if(v==="home")renderHome();if(v==="rooms")renderRoomList();if(v==="promo")renderPromo();if(v==="points")renderPoints();if(v==="profile")renderProfile();
+  if(v==="home")renderHome();if(v==="services")renderServices();if(v==="shuttle")renderLines("sh-body","shuttle");if(v==="rules")renderLines("ru-body","rules");if(v==="rooms")renderRoomList();if(v==="promo")renderPromo();if(v==="points")renderPoints();if(v==="profile")renderProfile();
   show(v)}
 // ---- lightbox แกลเลอรี ----
 let GAL={l:[],i:0};
@@ -488,7 +521,7 @@ function applyLang(){
 }
 function setLang(l){syncProfile();LANG=l;lsSet("rg_lang",l);applyLang();refresh()}
 function refresh(){const v=S.cur;
-  if(v==="home")renderHome();else if(v==="rooms")renderRoomList();else if(v==="book")renderBook();else if(v==="mine"&&S.cfg&&MINE)renderMine();else if(v==="promo")renderPromo();else if(v==="points")renderPoints();else if(v==="profile")renderProfile()}
+  if(v==="home")renderHome();else if(v==="services")renderServices();else if(v==="shuttle")renderLines("sh-body","shuttle");else if(v==="rules")renderLines("ru-body","rules");else if(v==="rooms")renderRoomList();else if(v==="book")renderBook();else if(v==="mine"&&S.cfg&&MINE)renderMine();else if(v==="promo")renderPromo();else if(v==="points")renderPoints();else if(v==="profile")renderProfile()}
 
 // ===== PromptPay =====
 function crc16(s){let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=(c&0x8000)?((c<<1)^0x1021):(c<<1);c&=0xFFFF}return c.toString(16).toUpperCase().padStart(4,"0")}
@@ -522,13 +555,25 @@ const IC={
  cam:'<path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.6"/>',
  air:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13c2-2 4 2 6 0s3-1 4 0"/>',
  chk:'<circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#fff"/>',
+ car:'<path d="M4 16V11l2-5h12l2 5v5M4 16h16M4 16v2.5M20 16v2.5"/><circle cx="8" cy="13.5" r="1"/><circle cx="16" cy="13.5" r="1"/><path d="M4 11h16"/>',
+ list:'<path d="M8 6h12M8 12h12M8 18h12"/><path d="M3.5 6l1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/>',
  ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>'
 };
 function ico(n){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[n]||IC.chk}</svg>`}
 function catIc(c){const k=(c||"").toLowerCase();return k==="all"?"bed":/vip|premium|พรีเมียม/.test(k)?"crown":/deluxe|ดีลักซ์/.test(k)?"gem":/คู่|double|twin/.test(k)?"paw":"home"}
 function featIc(f){const k=(f||"").toLowerCase();return /กล้อง|cam|cctv/.test(k)?"cam":/ฟอก|อากาศ|air|แอร์/.test(k)?"air":"chk"}
+function renderServices(){
+  const L=[["rooms","svc1","svc1s","paw"],["shuttle","svc2","svc2s","car"],["rules","svc3","svc3s","list"]];
+  $("svc-list").innerHTML=L.map(x=>`<button class="svc" data-go="${x[0]}"><span class="si">${ico(x[3])}</span><span class="st"><b>${t(x[1])}</b><small>${t(x[2])}</small></span><span class="ar">›</span></button>`).join("")}
+function renderLines(box,key){
+  const arr=((S.cfg&&S.cfg[key])||[]).map(x=>String(x).trim()).filter(Boolean);
+  const chat=`<p style="text-align:center;margin:14px 0 0"><a class="cta sm" style="display:inline-block;text-decoration:none" href="https://line.me/R/ti/p/@774apjem">${t("svc_chat")}</a></p>`;
+  if(arr.length){$(box).innerHTML=`<ul class="ln">${arr.map(x=>`<li>${ico("chk")}<span>${esc(x)}</span></li>`).join("")}</ul>${key==="shuttle"?chat:""}`;return}
+  if(key==="rules"){$(box).innerHTML=`<b>${t("rules_prep")}</b><ul class="ln" style="margin-top:6px">${["prep1","prep2","prep3","prep4"].map(k=>`<li><span>${t(k)}</span></li>`).join("")}</ul><p class="note" style="margin-top:10px">${t("prep5")}</p><p class="note">${t("svc_none")}</p>${chat}`;return}
+  $(box).innerHTML=`<p class="note" style="margin:0">${t("svc_none")}</p>${chat}`}
 function renderRoomList(){
-  if(!S.cfg)return;
+  if(!S.cfg){$("r-tabs").innerHTML="";$("r-list").innerHTML=`<div class="card note" style="margin-top:14px">${t("e_load3")}<br><br><button class="cta sm" id="r-retry">${t("retry")}</button></div>`;
+    $("r-retry").onclick=async()=>{try{await load()}catch(e){renderRoomList()}};return}
   const rooms=S.cfg.rooms,cats=[...new Set(rooms.map(r=>r.cat).filter(Boolean))];
   if(S.rc!=="all"&&!cats.includes(S.rc))S.rc="all";
   $("r-tabs").hidden=cats.length<2;
@@ -568,31 +613,37 @@ function renderPoints(){
 
 // ===== ข้อมูลลูกค้า / แมว =====
 function syncProfile(){
-  if(S.cur==="profile"){P.name=$("pf-name").value;P.phone=$("pf-phone").value;
-    document.querySelectorAll("#pf-cats .pc").forEach((e,i)=>{const c=P.cats[i];if(!c)return;c.name=e.querySelector(".pname").value;c.age=e.querySelector(".page").value})}}
+  if(S.cur==="profile"){P.name=$("pf-name").value;P.phone=$("pf-phone").value;P.phone2=$("pf-phone2").value;
+    document.querySelectorAll("#pf-cats .pc").forEach((e,i)=>{const c=P.cats[i];if(!c)return;c.name=e.querySelector(".pname").value;c.age=e.querySelector(".page").value;
+      c.temper=e.querySelector(".ptemper").value;const ca=e.querySelector(".pcare");if(ca)c.care=ca.value})}}
 function renderProfile(){
-  $("pf-name").value=P.name||S.name||"";$("pf-phone").value=P.phone||lsGet("rg_phone");
+  $("pf-name").value=P.name||S.name||"";$("pf-phone").value=P.phone||lsGet("rg_phone");$("pf-phone2").value=P.phone2||"";
   $("pf-cats").innerHTML=P.cats.map((c,i)=>`<div class="pc"><div class="r1"><label class="pimg" style="${c.photo?"background-image:"+urlq(c.photo):""}">${c.photo?"":"🐱"}<input type="file" accept="image/*" data-i="${i}"></label><input class="pname" value="${esc(c.name)}" placeholder="${t("cat_ph")}"><button class="x" data-del="${i}" aria-label="remove">×</button></div>
-    <div class="r2"><button type="button" class="gb ${c.gender==="m"?"on":""}" data-g="m" data-i="${i}">${t("male")}</button><button type="button" class="gb ${c.gender==="f"?"on":""}" data-g="f" data-i="${i}">${t("female")}</button><input class="page" value="${esc(c.age||"")}" placeholder="${t("age_ph")}" maxlength="20"></div></div>`).join("");
+    <div class="r2"><button type="button" class="gb ${c.gender==="m"?"on":""}" data-g="m" data-i="${i}">${t("male")}</button><button type="button" class="gb ${c.gender==="f"?"on":""}" data-g="f" data-i="${i}">${t("female")}</button><input class="page" value="${esc(c.age||"")}" placeholder="${t("age_ph")}" maxlength="20"></div>
+    <span class="lb2">${t("temper_l")}</span><input class="ptemper" value="${esc(c.temper||"")}" placeholder="${t("temper_ph")}" maxlength="200">
+    <span class="lb2">${t("care_l")}</span><div class="rc2"><button type="button" class="gb ${c.careOn?"":"on"}" data-care="0" data-i="${i}">${t("care_no")}</button><button type="button" class="gb ${c.careOn?"on":""}" data-care="1" data-i="${i}">${t("care_yes")}</button></div>
+    ${c.careOn?`<textarea class="pcare" rows="2" maxlength="300" placeholder="${t("care_ph")}">${esc(c.care||"")}</textarea>`:""}
+    <span class="lb2">${t("vacc_l")}</span><div class="vrow"><label class="vbtn">${c.vacc?t("vacc_re"):t("vacc_up")}<input type="file" accept="image/*" data-v="${i}"></label><span class="${c.vacc?"vok":"vno"}">${c.vacc?t("vacc_ok"):t("vacc_none")}</span></div><div class="note" style="font-size:.74rem;margin-top:4px">${t("vacc_note")}</div></div>`).join("");
 }
-$("pf-add").onclick=()=>{syncProfile();if(P.cats.length<10)P.cats.push({name:"",photo:"",gender:"",age:""});renderProfile()};
+$("pf-add").onclick=()=>{syncProfile();if(P.cats.length<10)P.cats.push({name:"",photo:"",gender:"",age:"",temper:"",careOn:false,care:"",vacc:""});renderProfile()};
 $("pf-cats").addEventListener("click",e=>{
   const d=e.target.closest("[data-del]");if(d){syncProfile();P.cats.splice(+d.dataset.del,1);renderProfile();return}
-  const g=e.target.closest("[data-g]");if(g){syncProfile();const c=P.cats[+g.dataset.i];c.gender=c.gender===g.dataset.g?"":g.dataset.g;renderProfile()}});
+  const g=e.target.closest("[data-g]");if(g){syncProfile();const c=P.cats[+g.dataset.i];c.gender=c.gender===g.dataset.g?"":g.dataset.g;renderProfile();return}
+  const cr=e.target.closest("[data-care]");if(cr){syncProfile();const c=P.cats[+cr.dataset.i];c.careOn=cr.dataset.care==="1";renderProfile()}});
 $("pf-cats").addEventListener("change",async e=>{
-  const f=e.target.files&&e.target.files[0];if(!f)return;const i=+e.target.dataset.i,m=$("pf-msg");
+  const f=e.target.files&&e.target.files[0];if(!f)return;const isV=e.target.dataset.v!==undefined,i=+(isV?e.target.dataset.v:e.target.dataset.i),m=$("pf-msg");
   syncProfile();const phone=P.phone;
   if(!S.uid&&String(phone).replace(/\D/g,"").length<9){m.className="msg";m.textContent=t("e_ident");return}
   m.className="msg good";m.textContent=t("uploading");
-  try{const j=await api({action:"upload",kind:"cat",image:await compress(f,480,.8),userId:S.uid,phone});
-    if(j.ok){P.cats[i].photo=j.url;renderProfile();m.className="msg good";m.textContent=""}else{m.className="msg";m.textContent=j.error||t("e_save")}}
+  try{const j=await api({action:"upload",kind:isV?"vacc":"cat",image:isV?await compress(f,1100,.78):await compress(f,480,.8),userId:S.uid,phone});
+    if(j.ok){P.cats[i][isV?"vacc":"photo"]=j.url;renderProfile();m.className="msg good";m.textContent=""}else{m.className="msg";m.textContent=j.error||t("e_save")}}
   catch(x){m.className="msg";m.textContent=t("e_save")}});
 $("pf-save").onclick=async()=>{
   syncProfile();const m=$("pf-msg");m.className="msg";
   const phone=P.phone.trim();
   if(!S.uid&&phone.replace(/\D/g,"").length<9){m.textContent=t("e_ident");return}
   $("pf-save").disabled=true;
-  try{const j=await api({action:"profile_save",userId:S.uid,phone,name:P.name.trim(),cats:P.cats.filter(c=>c.name.trim())});
+  try{const j=await api({action:"profile_save",userId:S.uid,phone,phone2:(P.phone2||"").trim(),name:P.name.trim(),cats:P.cats.filter(c=>c.name.trim())});
     if(j.ok&&j.profile){P=j.profile;if(phone)lsSet("rg_phone",phone.replace(/\D/g,""));renderProfile();m.className="msg good";m.textContent=t("saved");fetchMine()}
     else m.textContent=j.error||t("e_save")}
   catch(x){m.textContent=t("e_save")}
@@ -752,6 +803,7 @@ async function loadAdmin(){
   const box=$("a-list");
   box.innerHTML=j.list.length?j.list.map(b=>`<div class="bk"><b>${esc(b.name)}</b> <span class="tag">${esc(b.status)}</span><br>
     <span class="note">${esc(b.id)} · ${esc(b.phone)} · แมว: ${esc(b.cat)}<br>${esc(names[b.room]||b.room)} · ${esc(b.checkin)} → ${esc(b.checkout)} (${esc(b.nights)} คืน)<br>รวม ${esc(b.total)} บาท · ต้องชำระ ${esc(b.due)} บาท (${b.option==="full"?"เต็มจำนวน":"มัดจำ"})${b.pickup?"<br>รับแมว "+esc(b.pickup)+" น.":""}${b.note?"<br>หมายเหตุ: "+esc(b.note):""}</span>
+    ${b.info?`<div class="note" style="margin-top:4px">${b.info.phone2?`เบอร์สำรอง: ${esc(b.info.phone2)}<br>`:""}${(b.info.cats||[]).map(c=>`🐱 <b>${esc(c.name)}</b>${c.gender?(c.gender==="m"?" ♂":" ♀"):""}${c.age?" · "+esc(c.age):""}${c.temper?"<br>นิสัย: "+esc(c.temper):""}${c.care?`<br><b style="color:#b54708">⚠️ ดูแลพิเศษ: ${esc(c.care)}</b>`:""}${c.vacc?`<br><a href="${esc(c.vacc)}" target="_blank" rel="noopener">📖 สมุดวัคซีน</a>`:""}`).join("<br>")}</div>`:""}
     ${b.slip?`<br><a href="${esc(b.slip)}" target="_blank" rel="noopener">เปิดสลิป</a>`:""}
     <div class="acts">${b.status!=="ยืนยันแล้ว"&&b.status!=="ยกเลิก"?`<button class="cta sm" data-id="${esc(b.id)}" data-s="ยืนยันแล้ว">ยืนยันชำระ</button>`:""}${b.status!=="ยกเลิก"?`<button class="cta sm no" data-id="${esc(b.id)}" data-s="ยกเลิก">ยกเลิก</button>`:""}</div></div>`).join(""):
     "<p class='note'>ยังไม่มีรายการจอง</p>";
