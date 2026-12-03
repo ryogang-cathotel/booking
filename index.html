@@ -252,6 +252,17 @@ input,textarea,select{width:100%;padding:11px;border-radius:14px;border:1px soli
 .tabs{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
 .tabs button{border:0;background:var(--full);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:.85rem;cursor:pointer}
 .tabs button.on{background:var(--navy);color:#fff}
+.rf{background:var(--bg);border-radius:14px;padding:4px 12px 12px;margin-top:8px}.rf input,.rf textarea,.rf select,#a-cal input,#a-cal select{width:100%}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.rh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.rh .pr{margin-left:auto;font-weight:700;color:var(--navy)}
+.cta.sm.line{background:var(--full);color:var(--ink)}.cta.sm.red{background:#f6dcd5;color:var(--err)}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-top:10px;font-weight:700}.cal-h button{border:0;background:var(--full);border-radius:50%;width:34px;height:34px;font-size:1.1rem;cursor:pointer}
+.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}.cal-w{font-size:.72rem;color:var(--mute);text-align:center}
+.cd{border:1.5px solid transparent;background:#e9f5f0;border-radius:10px;padding:4px 0 3px;cursor:pointer;display:flex;flex-direction:column;align-items:center;min-height:46px;font-family:inherit;color:var(--ink)}
+.cd b{font-size:.9rem}.cd i{font-style:normal;font-size:.62rem;color:var(--mute);min-height:.9em}
+.cd.pa{background:var(--low)}.cd.fu{background:#f3d9d2}.cd.cl{background:repeating-linear-gradient(45deg,#d9d4cd,#d9d4cd 5px,#ece7e1 5px,#ece7e1 10px)}
+.cd.td{border-color:var(--gold)}.cd.sel{border-color:var(--navy);box-shadow:0 0 0 2px var(--sky)}
+.lg{display:flex;gap:10px;flex-wrap:wrap;font-size:.72rem;color:var(--mute);margin-top:8px}.lg span:before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px;background:var(--c)}
 .thumb{position:relative;flex:none}.thumb button{position:absolute;top:2px;right:2px;border:0;background:rgba(0,0,0,.6);color:#fff;width:24px;height:24px;border-radius:50%;cursor:pointer}
 .strip{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:2px}
 .strip img{height:80px;width:auto;border-radius:12px;flex:none;background:var(--full)}
@@ -427,9 +438,10 @@ input,textarea,select{width:100%;padding:11px;border-radius:14px;border:1px soli
     <button class="cta" id="a-load">เข้าสู่ระบบ / โหลดรายการ</button>
   </div>
   <div class="tabs" id="a-tabs" hidden>
-    <button data-at="list" class="on">รายการจอง</button><button data-at="rooms">รูปห้อง</button><button data-at="promo">โปรโมชั่น/คูปอง</button>
+    <button data-at="list" class="on">รายการจอง</button><button data-at="cal">ปฏิทินห้อง</button><button data-at="rooms">จัดการห้อง</button><button data-at="promo">โปรโมชั่น/คูปอง</button>
   </div>
   <div class="card" id="a-list" hidden></div>
+  <div class="card" id="a-cal" hidden></div>
   <div class="card" id="a-rooms" hidden></div>
   <div class="card" id="a-promo" hidden></div>
 </div>
@@ -877,12 +889,12 @@ let A_PW="";
 function initAdmin(){show("admin");$("a-load").onclick=loadAdmin;
   document.querySelectorAll("#a-tabs button").forEach(b=>b.onclick=()=>adminTab(b.dataset.at))}
 function adminTab(n){document.querySelectorAll("#a-tabs button").forEach(b=>b.classList.toggle("on",b.dataset.at===n));
-  ["list","rooms","promo"].forEach(x=>$("a-"+x).hidden=x!==n)}
+  ["list","cal","rooms","promo"].forEach(x=>$("a-"+x).hidden=x!==n)}
 async function loadAdmin(){
   const pw=$("a-pw").value||A_PW,m=$("amsg");m.textContent="กำลังโหลด...";
   const j=await api({action:"admin_list",password:pw}).catch(()=>({ok:false}));
   if(!j.ok){m.textContent=j.error==="auth"?"รหัสผ่านไม่ถูกต้อง":"โหลดไม่สำเร็จ";return}
-  const firstTime=!A_PW;A_PW=pw;m.textContent="";$("a-tabs").hidden=false;
+  const firstTime=!A_PW;A_PW=pw;A_ROOMS=j.rooms||[];A_LIST=j.list||[];A_CLOSED=j.closed||[];m.textContent="";$("a-tabs").hidden=false;
   const names={};j.rooms.forEach(r=>names[r.id]=r.name);
   const box=$("a-list");
   box.innerHTML=j.list.length?j.list.map(b=>`<div class="bk"><b>${esc(b.name)}</b> <span class="tag">${esc(b.status)}</span><br>
@@ -895,19 +907,102 @@ async function loadAdmin(){
     if(btn.dataset.s==="ยกเลิก"&&!confirm("ยืนยันยกเลิกการจองนี้?"))return;
     btn.disabled=true;const r=await api({action:"admin_set",password:A_PW,id:btn.dataset.id,status:btn.dataset.s}).catch(()=>({ok:false}));
     if(r.ok)loadAdmin();else{$("amsg").textContent="บันทึกไม่สำเร็จ";btn.disabled=false}});
-  await load();renderAdminRooms();renderAdminPromo();
+  await load();renderAdminRooms();renderAdminCal();renderAdminPromo();
   if(firstTime)adminTab("list")
 }
+let A_ROOMS=[],A_LIST=[],A_CLOSED=[],A_CAL={room:"",ym:"",sel:""},A_OPEN="";
+const TH_M=["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const thDate=s=>{const[y,m,d]=s.split("-").map(Number);return d+" "+TH_M[m-1]+" "+(y+543)};
+function roomForm(r){r=r||{};const v=k=>esc(r[k]==null?"":r[k]),pets=[].concat(r.pets==null?[]:r.pets).join("\n"),ft=(r.features||[]).join("\n");
+  return `<div class="rf"><label>ชื่อห้อง<input data-f="name" maxlength="60" value="${v("name")}"></label>
+  <div class="g2"><label>ราคาต่อคืน (บาท)<input data-f="price" type="number" min="0" inputmode="numeric" value="${v("price")}"></label><label>จำนวนห้อง<input data-f="count" type="number" min="1" max="99" inputmode="numeric" value="${v("count")}"></label></div>
+  <label>หมวดหมู่ (แท็บในหน้าห้องพัก เช่น Standard / Deluxe / VIP)<input data-f="cat" list="a-cats" maxlength="30" value="${v("cat")}"></label>
+  <label>ขนาดห้อง<input data-f="size" maxlength="40" value="${v("size")}" placeholder="เช่น 90 x 90 x 110 cm."></label>
+  <label>จำนวนแมวที่แนะนำ (บรรทัดละข้อ บรรทัดแรกแสดงเป็นหลัก)<textarea data-f="pets" rows="2">${esc(pets)}</textarea></label>
+  <div class="g3"><label>แมวสูงสุด<input data-f="maxCats" type="number" min="0" inputmode="numeric" value="${v("maxCats")}"></label><label>แมวที่รวมในราคา<input data-f="incCats" type="number" min="0" inputmode="numeric" value="${v("incCats")}"></label><label>ค่าแมวเพิ่ม/ตัว<input data-f="extraCat" type="number" min="0" inputmode="numeric" value="${v("extraCat")}"></label></div>
+  <p class="note">ถ้าไม่ใส่ "แมวสูงสุด" ลูกค้าจะเลือกได้ 1 ตัวต่อห้อง</p>
+  <label>จุดเด่น/สิ่งอำนวยความสะดวก (บรรทัดละข้อ)<textarea data-f="features" rows="3">${esc(ft)}</textarea></label>
+  <label>คำอธิบายสั้น<input data-f="desc" maxlength="200" value="${v("desc")}"></label>
+  <label>ป้ายมุมรูป เช่น ขายดี / ใหม่<input data-f="badge" maxlength="20" value="${v("badge")}"></label>
+  <p class="msg"></p><div class="acts"><button class="cta sm" data-save="${esc(r.id||"")}">บันทึก</button><button class="cta sm line" data-cancel>ยกเลิก</button></div></div>`}
 function renderAdminRooms(){
-  $("a-rooms").innerHTML="<b>รูปห้องพัก</b><p class='note'>เพิ่มได้สูงสุด 5 รูปต่อห้อง ลูกค้าจะเห็นในหน้าห้องพัก (แตะรูปเพื่อดูทั้งหมด)</p>"+S.cfg.rooms.map(r=>`<div class="bk"><b>${esc(r.name)}</b>
+  const cats=[...new Set(A_ROOMS.map(r=>r.cat).filter(Boolean))];
+  $("a-rooms").innerHTML=`<b>ห้องพัก</b><p class='note'>แก้ชื่อ ราคา รายละเอียด เพิ่มรูป (สูงสุด 5 รูปต่อห้อง) หรือปิดรับจองชั่วคราวได้ที่นี่ ลูกค้าจะเห็นทันที ไม่ต้องแก้โค้ด</p><datalist id="a-cats">${cats.map(c=>`<option value="${esc(c)}">`).join("")}</datalist>`+
+  A_ROOMS.map((r,i)=>`<div class="bk" data-room="${esc(r.id)}"><div class="rh"><b>${esc(r.name)}</b>${r.active?"":` <span class="tag no">ปิดรับจอง</span>`}<span class="pr">${esc(r.price)} บาท · ${esc(r.count)} ห้อง</span></div>
+    <div class="note">${esc(r.cat||"-")}${r.size?" · "+esc(r.size):""}</div>
     <div class="strip">${(r.imgs||[]).map(u=>`<div class="thumb"><img src="${esc(u)}" alt=""><button data-rd="${esc(r.id)}" data-u="${esc(u)}" aria-label="ลบ">×</button></div>`).join("")||"<span class='note'>ยังไม่มีรูป</span>"}</div>
-    <label>เพิ่มรูป<input type="file" accept="image/*" data-ra="${esc(r.id)}"></label></div>`).join("")+"<p class='msg' id='ar-msg'></p>";
-  $("a-rooms").querySelectorAll("[data-rd]").forEach(b=>b.onclick=async()=>{if(!confirm("ลบรูปนี้?"))return;
-    await api({action:"admin_room_img_del",password:A_PW,room:b.dataset.rd,url:b.dataset.u});await load();renderAdminRooms()});
-  $("a-rooms").querySelectorAll("[data-ra]").forEach(i=>i.onchange=async()=>{const f=i.files[0];if(!f)return;const m=$("ar-msg");m.className="msg good";m.textContent="กำลังอัปโหลด...";
+    <label>เพิ่มรูป<input type="file" accept="image/*" data-ra="${esc(r.id)}"></label>
+    <div class="acts"><button class="cta sm" data-edit="${esc(r.id)}">แก้ไขรายละเอียด</button><button class="cta sm line" data-act="${esc(r.id)}">${r.active?"ปิดรับจอง":"เปิดรับจอง"}</button>${i>0?`<button class="cta sm line" data-mv="up" data-id="${esc(r.id)}" aria-label="ขึ้น">▲</button>`:""}${i<A_ROOMS.length-1?`<button class="cta sm line" data-mv="down" data-id="${esc(r.id)}" aria-label="ลง">▼</button>`:""}<button class="cta sm red" data-del="${esc(r.id)}">ลบ</button></div>
+    <div class="ef" hidden></div></div>`).join("")+
+  `<div class="bk"><button class="cta" id="ar-new">+ เพิ่มห้องใหม่</button><div class="ef" id="ar-nf" hidden></div></div><p class='msg' id='ar-msg'></p>`;
+  const R=$("a-rooms"),msg=(t,g)=>{const m=$("ar-msg");m.className="msg"+(g?" good":"");m.textContent=t};
+  const openForm=(box,r)=>{box.innerHTML=roomForm(r);box.hidden=false;
+    box.querySelector("[data-cancel]").onclick=()=>{box.hidden=true;box.innerHTML=""};
+    box.querySelector("[data-save]").onclick=async e=>{const f=box.querySelector(".rf"),m=f.querySelector(".msg"),o={action:"admin_room_save",password:A_PW,id:r?r.id:"",active:r&&!r.active?"0":"1"};
+      f.querySelectorAll("[data-f]").forEach(x=>o[x.dataset.f]=x.value);
+      if(!o.name.trim()){m.textContent="ใส่ชื่อห้องก่อน";return}if(o.price===""||o.count===""){m.textContent="ใส่ราคาและจำนวนห้อง";return}
+      e.target.disabled=true;m.className="msg good";m.textContent="กำลังบันทึก...";
+      const j=await api(o).catch(()=>({ok:false}));
+      if(j.ok){await loadAdmin();$("ar-msg").className="msg good";$("ar-msg").textContent="บันทึกแล้ว ✅"}else{m.className="msg";m.textContent=j.error||"บันทึกไม่สำเร็จ";e.target.disabled=false}}};
+  R.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{const bx=b.closest(".bk"),ef=bx.querySelector(".ef");if(!ef.hidden){ef.hidden=true;ef.innerHTML="";return}openForm(ef,A_ROOMS.find(x=>x.id===b.dataset.edit))});
+  $("ar-new").onclick=()=>openForm($("ar-nf"),null);
+  R.querySelectorAll("[data-act]").forEach(b=>b.onclick=async()=>{const r=A_ROOMS.find(x=>x.id===b.dataset.act);
+    if(r.active&&!confirm("ปิดรับจอง "+r.name+" ชั่วคราว? ลูกค้าจะไม่เห็นห้องนี้ (การจองเดิมไม่หายไป)"))return;
+    b.disabled=true;const j=await api(Object.assign({},r,{action:"admin_room_save",password:A_PW,active:r.active?"0":"1"})).catch(()=>({ok:false}));
+    if(j.ok)loadAdmin();else{msg(j.error||"บันทึกไม่สำเร็จ");b.disabled=false}});
+  R.querySelectorAll("[data-mv]").forEach(b=>b.onclick=async()=>{b.disabled=true;await api({action:"admin_room_move",password:A_PW,id:b.dataset.id,dir:b.dataset.mv}).catch(()=>{});loadAdmin()});
+  R.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{const r=A_ROOMS.find(x=>x.id===b.dataset.del);if(!confirm("ลบห้อง "+r.name+" ถาวร? (ถ้าแค่ไม่รับจองชั่วคราว ให้กด 'ปิดรับจอง')"))return;
+    const j=await api({action:"admin_room_del",password:A_PW,id:r.id}).catch(()=>({ok:false}));if(j.ok)loadAdmin();else msg(j.error||"ลบไม่สำเร็จ")});
+  R.querySelectorAll("[data-rd]").forEach(b=>b.onclick=async()=>{if(!confirm("ลบรูปนี้?"))return;
+    await api({action:"admin_room_img_del",password:A_PW,room:b.dataset.rd,url:b.dataset.u});await loadAdmin()});
+  R.querySelectorAll("[data-ra]").forEach(i=>i.onchange=async()=>{const f=i.files[0];if(!f)return;msg("กำลังอัปโหลด...",1);
     try{const j=await api({action:"admin_room_img_add",password:A_PW,room:i.dataset.ra,image:await compress(f,1000,.78)});
-      if(j.ok){await load();renderAdminRooms();$("ar-msg").className="msg good";$("ar-msg").textContent="เพิ่มรูปแล้ว ✅"}else{m.className="msg";m.textContent=j.error||"อัปโหลดไม่สำเร็จ"}}
-    catch(e){m.className="msg";m.textContent="อัปโหลดไม่สำเร็จ"}});
+      if(j.ok){await loadAdmin();$("ar-msg").className="msg good";$("ar-msg").textContent="เพิ่มรูปแล้ว ✅"}else msg(j.error||"อัปโหลดไม่สำเร็จ")}
+    catch(e){msg("อัปโหลดไม่สำเร็จ")}});
+}
+// ----- ปฏิทินห้อง: ดูห้องว่าง/เต็ม และปิดรับจองรายวัน -----
+function calUse(rid,d){const r=A_ROOMS.find(x=>x.id===rid);let n=0,c=0;
+  A_LIST.forEach(b=>{if(b.room===rid&&b.status!=="ยกเลิก"&&b.checkin<=d&&d<b.checkout)n++});
+  A_CLOSED.forEach(x=>{if(x.date===d&&(x.room==="*"||x.room===rid))c+=x.qty?Math.max(1,parseInt(x.qty,10)||r.count):r.count});
+  return{n,c,count:r.count}}
+function renderAdminCal(){
+  const box=$("a-cal");if(!A_ROOMS.length){box.innerHTML="<p class='note'>ยังไม่มีห้อง เพิ่มได้ที่แท็บ จัดการห้อง</p>";return}
+  if(!A_ROOMS.some(r=>r.id===A_CAL.room))A_CAL.room=A_ROOMS[0].id;
+  const today=ymd(new Date());if(!A_CAL.ym)A_CAL.ym=today.slice(0,7);
+  const[Y,M]=A_CAL.ym.split("-").map(Number),dim=new Date(Y,M,0).getDate(),pad=new Date(Y,M-1,1).getDay(),room=A_ROOMS.find(r=>r.id===A_CAL.room);
+  let cells="<span></span>".repeat(pad);
+  for(let d=1;d<=dim;d++){const ds=A_CAL.ym+"-"+String(d).padStart(2,"0"),u=calUse(room.id,ds),used=u.n+u.c,cl=u.c>=u.count?"cl":used>=u.count?"fu":used>0?"pa":"";
+    cells+=`<button class="cd ${cl} ${ds===today?"td":""} ${ds===A_CAL.sel?"sel":""}" data-d="${ds}"><b>${d}</b><i>${u.c>=u.count?"ปิด":used?used+"/"+u.count:""}</i></button>`}
+  box.innerHTML=`<b>ปฏิทินห้องว่าง</b><p class='note'>เลือกห้อง แล้วแตะวันที่เพื่อดูรายละเอียดหรือปิดรับจอง (เช่น วันที่ร้านหยุด หรือห้องซ่อม)</p>
+  <div class="tabs" id="cal-r">${A_ROOMS.map(r=>`<button data-r="${esc(r.id)}" class="${r.id===room.id?"on":""}">${esc(r.name)}</button>`).join("")}</div>
+  <div class="cal-h"><button id="cal-p" aria-label="เดือนก่อน">‹</button><span>${TH_M[M-1]} ${Y+543}</span><button id="cal-n" aria-label="เดือนถัดไป">›</button></div>
+  <div class="cal-g">${["อา","จ","อ","พ","พฤ","ศ","ส"].map(x=>`<span class="cal-w">${x}</span>`).join("")}${cells}</div>
+  <div class="lg"><span style="--c:#e9f5f0">ว่าง</span><span style="--c:var(--low)">มีจอง</span><span style="--c:#f3d9d2">เต็ม</span><span style="--c:#d9d4cd">ปิดรับ</span></div>
+  <div id="cal-d"></div>
+  <div class="rf" style="margin-top:14px"><b>ปิด / เปิดรับจองเป็นช่วงวัน</b>
+   <label>ห้อง<select id="cc-r"><option value="*">ทุกห้อง</option>${A_ROOMS.map(r=>`<option value="${esc(r.id)}" ${r.id===room.id?"selected":""}>${esc(r.name)}</option>`).join("")}</select></label>
+   <div class="g2"><label>ตั้งแต่วันที่<input type="date" id="cc-f" value="${esc(A_CAL.sel)}"></label><label>ถึงวันที่ (รวมวันนี้)<input type="date" id="cc-t" value="${esc(A_CAL.sel)}"></label></div>
+   <label>จำนวนห้องที่ปิด (เว้นว่าง = ปิดทั้งหมด)<input type="number" id="cc-q" min="1" inputmode="numeric" placeholder="เช่น 1 = ปิดแค่ 1 ห้อง"></label>
+   <label>หมายเหตุ (เห็นเฉพาะแอดมิน)<input id="cc-n" maxlength="80" placeholder="เช่น ซ่อมแอร์ / ร้านหยุด"></label>
+   <p class="msg" id="cc-m"></p><div class="acts"><button class="cta sm" id="cc-close">ปิดรับจอง</button><button class="cta sm line" id="cc-open">เปิดรับจองคืน</button></div></div>`;
+  box.querySelectorAll("#cal-r button").forEach(b=>b.onclick=()=>{A_CAL.room=b.dataset.r;renderAdminCal()});
+  $("cal-p").onclick=()=>{A_CAL.ym=ymd(new Date(Y,M-2,1)).slice(0,7);renderAdminCal()};$("cal-n").onclick=()=>{A_CAL.ym=ymd(new Date(Y,M,1)).slice(0,7);renderAdminCal()};
+  box.querySelectorAll(".cd").forEach(b=>b.onclick=()=>{A_CAL.sel=b.dataset.d;renderAdminCal();$("cal-d").scrollIntoView({block:"nearest",behavior:"smooth"})});
+  const send=async open=>{const m=$("cc-m"),f=$("cc-f").value,t2=$("cc-t").value;m.className="msg";if(!f||!t2){m.textContent="เลือกวันที่ก่อน";return}if(t2<f){m.textContent="วันที่สิ้นสุดต้องไม่ก่อนวันเริ่ม";return}
+    m.className="msg good";m.textContent="กำลังบันทึก...";
+    const j=await api({action:"admin_close",password:A_PW,room:$("cc-r").value,from:f,to:t2,qty:$("cc-q").value,note:$("cc-n").value,open}).catch(()=>({ok:false}));
+    if(!j.ok){m.className="msg";m.textContent=j.error||"บันทึกไม่สำเร็จ";return}
+    A_CAL.keep=open?"เปิดรับจองแล้ว ✅ ("+j.days+" วัน)":"ปิดรับจองแล้ว ✅ ("+j.days+" วัน)"+(j.conflicts?" — มีการจองเดิมอยู่ "+j.conflicts+" วัน การจองเดิมยังอยู่ ปิดเฉพาะรายใหม่":"");
+    await loadAdmin();adminTab("cal");const mm=$("cc-m");if(mm){mm.className="msg good";mm.textContent=A_CAL.keep}};
+  $("cc-close").onclick=()=>send(false);$("cc-open").onclick=()=>send(true);
+  const dd=$("cal-d");if(A_CAL.sel){const ds=A_CAL.sel,u=calUse(room.id,ds),bks=A_LIST.filter(b=>b.room===room.id&&b.status!=="ยกเลิก"&&b.checkin<=ds&&ds<b.checkout),cls=A_CLOSED.filter(x=>x.date===ds&&(x.room==="*"||x.room===room.id));
+    dd.innerHTML=`<div class="rf" style="margin-top:12px"><b>${esc(thDate(ds))}</b> · ${esc(room.name)}<div class="note">จองแล้ว ${u.n} · ปิดรับ ${Math.min(u.c,u.count)} · ทั้งหมด ${u.count} ห้อง</div>
+    ${bks.map(b=>`<div class="note" style="margin-top:6px;color:var(--ink)">🐱 <b>${esc(b.name)}</b> (${esc(b.cat)}) · ${esc(b.checkin)} → ${esc(b.checkout)} <span class="tag ${b.status==="ยืนยันแล้ว"?"ok":"wait"}">${esc(b.status)}</span></div>`).join("")||"<div class='note' style='margin-top:6px'>ไม่มีการจองในคืนนี้</div>"}
+    ${cls.map(x=>`<div class="note" style="margin-top:6px">⛔ ปิดรับ${x.room==="*"?"ทุกห้อง":""}${x.qty?" "+esc(x.qty)+" ห้อง":""}${x.note?" · "+esc(x.note):""}</div>`).join("")}
+    <div class="acts"><button class="cta sm" id="cd-c">ปิดรับคืนนี้ (${esc(room.name)})</button>${cls.length?`<button class="cta sm line" id="cd-o">เปิดรับคืนนี้</button>`:""}</div></div>`;
+    $("cd-c").onclick=async e=>{e.target.disabled=true;await api({action:"admin_close",password:A_PW,room:room.id,from:ds,to:ds,note:"",qty:""}).catch(()=>{});await loadAdmin();adminTab("cal")};
+    const o=$("cd-o");if(o)o.onclick=async e=>{e.target.disabled=true;for(const x of cls)await api({action:"admin_close",password:A_PW,room:x.room,from:ds,to:ds,open:true}).catch(()=>{});await loadAdmin();adminTab("cal")}}
 }
 function renderAdminPromo(){
   const L=S.cfg.promos||[];
