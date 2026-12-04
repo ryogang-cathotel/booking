@@ -2,6 +2,8 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
+<script>(function(){if(/^#\/?admin\/?$/i.test(location.hash)||/[?&]admin=/.test(location.search))document.documentElement.className+=" isadm"})()</script>
+<style>html.isadm [id^="v-"]:not(#v-admin),html.isadm #bnav{display:none!important}html.isadm body::before{content:"กำลังเปิดระบบหลังบ้าน...";display:block;text-align:center;padding:60px 16px;color:#2b3a67;font-family:Prompt,sans-serif}html.isadm.adm-on body::before{display:none}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>จองห้องพัก เหมียวเหมียว เรียวกัง</title>
@@ -950,7 +952,7 @@ function initPick(id){
 // ===== แอดมิน (ภาษาไทยเท่านั้น) =====
 let A_PW="";
 const A_NAV=[["list","การจอง","list"],["new","เพิ่มการจอง","plus"],["cal","ปฏิทินห้อง","cal"],["dash","สรุปรายได้","chart"],["pts","แต้มสะสม","star"],["rooms","จัดการห้อง","bed"],["promo","โปรโมชั่น/คูปอง","tag"],["line","เชื่อมต่อ LINE","chk"]];
-function initAdmin(){show("admin");document.body.classList.add("adm");$("a-load").onclick=loadAdmin;
+function initAdmin(){show("admin");document.documentElement.classList.add("adm-on");document.documentElement.classList.remove("isadm");document.body.classList.add("adm");$("a-load").onclick=loadAdmin;
   $("a-pw").addEventListener("keydown",e=>{if(e.key==="Enter")loadAdmin()});
   $("a-tabs").innerHTML=`<div class="sb-h"><img src="${(document.querySelector('img.lg')||{}).src||''}" alt=""><div><b>${esc((S.cfg&&S.cfg.shop)||"เหมียวเหมียว เรียวกัง")}</b><small>ระบบหลังบ้าน</small></div></div>`+
     A_NAV.map(([k,l,i],n)=>`<button data-at="${k}" class="${n?"":"on"}"><span class="ni">${ico(i)}</span><span>${l}</span><em class="bdg" hidden></em></button>`).join("")+`<button class="sb-out" id="a-out"><span class="ni">↩</span><span>ออกจากระบบ</span></button>`;
