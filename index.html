@@ -2,8 +2,8 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<script>(function(){if(/^#\/?admin\/?$/i.test(location.hash)||/[?&]admin=/.test(location.search))document.documentElement.className+=" isadm"})()</script>
-<style>html.isadm [id^="v-"]:not(#v-admin),html.isadm #bnav{display:none!important}html.isadm body::before{content:"กำลังเปิดระบบหลังบ้าน...";display:block;text-align:center;padding:60px 16px;color:#2b3a67;font-family:Prompt,sans-serif}html.isadm.adm-on body::before{display:none}</style>
+<script>(function(){var a=/^#\/?admin\/?$/i.test(location.hash)||/[?&]admin=/.test(location.search),h=document.documentElement;h.className+=a?" isadm":" boot";if(!a)setTimeout(function(){h.classList.remove("boot")},15000)})()</script>
+<style>#boot{display:none}html.boot #boot{display:flex;position:fixed;top:0;left:0;right:0;bottom:0;z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#fdf8f4;color:#2d4373;font:600 1rem Prompt,sans-serif}#boot svg{width:210px;height:auto}#boot .tube{width:220px;height:20px;border-radius:10px;background:#fff;border:2px solid #cfd6e6;overflow:hidden;box-shadow:inset 0 2px 4px rgba(45,67,115,.08)}#boot .fill{height:100%;width:0;border-radius:10px;background:linear-gradient(#b27a52,#7a4a2e);position:relative;transition:width .12s linear}#boot .fill::after{content:"";position:absolute;left:8px;right:8px;top:3px;height:4px;border-radius:2px;background:rgba(255,255,255,.32)}#boot b{font-variant-numeric:tabular-nums}html.isadm [id^="v-"]:not(#v-admin),html.isadm #bnav{display:none!important}html.isadm body::before{content:"กำลังเปิดระบบหลังบ้าน...";display:block;text-align:center;padding:60px 16px;color:#2b3a67;font-family:Prompt,sans-serif}html.isadm.adm-on body::before{display:none}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>จองห้องพัก เหมียวเหมียว เรียวกัง</title>
@@ -317,6 +317,34 @@ input,textarea,select{width:100%;padding:11px;border-radius:14px;border:1px soli
 </style>
 </head>
 <body>
+<div id="boot" aria-label="กำลังโหลด"><svg viewBox="0 0 220 290" role="img" aria-hidden="true">
+  <defs><clipPath id="bclip"><path d="M88 186 V260 a22 22 0 0 0 44 0 V186 Z"/></clipPath><linearGradient id="bgr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a5634"/><stop offset=".5" stop-color="#a86d46"/><stop offset="1" stop-color="#744429"/></linearGradient></defs>
+  <path d="M88 186 V260 a22 22 0 0 0 44 0 V186 Z" fill="#fff" opacity=".7"/>
+  <g clip-path="url(#bclip)"><rect id="bfill" x="86" y="282" width="48" height="4" fill="url(#bgr)"/><ellipse id="bsurf" cx="110" cy="282" rx="22" ry="4" fill="#b98055" opacity="0"/></g>
+  <path d="M88 186 V260 a22 22 0 0 0 44 0 V186" fill="none" stroke="#c3cbe0" stroke-width="4" stroke-linecap="round"/>
+  <path d="M97 200 V252" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  <g opacity="0"><ellipse cx="110" cy="206" rx="7.5" ry="5" fill="#7a4a2e"/><ellipse cx="108" cy="204.5" rx="2.4" ry="1.4" fill="#b58059"/><animateTransform attributeName="transform" type="translate" values="0 0;0 5;0 40;0 52" keyTimes="0;.1;.8;1" dur="1.1s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.8;1" dur="1.1s" begin="0s" repeatCount="indefinite"/></g><g opacity="0"><ellipse cx="110" cy="206" rx="7.5" ry="5" fill="#7a4a2e"/><ellipse cx="108" cy="204.5" rx="2.4" ry="1.4" fill="#b58059"/><animateTransform attributeName="transform" type="translate" values="0 0;0 5;0 40;0 52" keyTimes="0;.1;.8;1" dur="1.1s" begin="0.55s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.8;1" dur="1.1s" begin="0.55s" repeatCount="indefinite"/></g>
+  <g><animateTransform attributeName="transform" type="translate" values="0 0;1.2 .6;-1.2 0;0 .6;0 0" dur=".18s" repeatCount="indefinite"/>
+    <g transform="translate(156 188)"><g><animateTransform attributeName="transform" type="rotate" values="-6 0 0;8 0 0;-6 0 0" dur=".7s" repeatCount="indefinite"/><path d="M0 0 C36 4 50 -16 42 -38" fill="none" stroke="#14161a" stroke-width="16" stroke-linecap="round"/><path d="M0 0 C36 4 50 -16 42 -38" fill="none" stroke="#2b2e33" stroke-width="9" stroke-linecap="round"/></g></g>
+    <path d="M62 136 C46 174 52 198 80 199 L140 199 C168 198 174 174 158 136 Z" fill="#2b2e33" stroke="#14161a" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M70 168 C84 184 126 184 150 168" fill="none" stroke="#3a3e45" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="91" cy="193" rx="12" ry="8" fill="#2b2e33" stroke="#14161a" stroke-width="3.5"/><ellipse cx="129" cy="193" rx="12" ry="8" fill="#2b2e33" stroke="#14161a" stroke-width="3.5"/>
+    <path d="M58 72 L62 12 L100 40 Z" fill="#2b2e33" stroke="#14161a" stroke-width="4" stroke-linejoin="round"/><path d="M162 72 L158 12 L120 40 Z" fill="#2b2e33" stroke="#14161a" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M68 46 L68 26 L88 40 Z" fill="#a89169"/><path d="M152 46 L152 26 L132 40 Z" fill="#a89169"/>
+    <path d="M52 92 C52 52 78 34 110 34 C142 34 168 52 168 92 C168 124 142 140 110 140 C78 140 52 124 52 92 Z" fill="#2b2e33" stroke="#14161a" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M94 50 l2 9 M110 46 l0 10 M126 50 l-2 9" stroke="#454a53" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M78 80 L97 89 L78 98" fill="none" stroke="#f2b23a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M142 80 L123 89 L142 98" fill="none" stroke="#f2b23a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M74 72 L96 77 M146 72 L124 77" stroke="#69707c" stroke-width="3" stroke-linecap="round"/>
+    <path d="M105 103 h10 l-5 6 z" fill="#c98b7a"/>
+    <rect x="96" y="112" width="28" height="12" rx="4" fill="#ececf1" stroke="#14161a" stroke-width="3"/><path d="M103 112 v12 M110 112 v12 M117 112 v12" stroke="#a7acb8" stroke-width="1.6"/>
+    <ellipse cx="72" cy="110" rx="10" ry="6.5" fill="#ef6b6b" opacity=".5"/><ellipse cx="148" cy="110" rx="10" ry="6.5" fill="#ef6b6b" opacity=".5"/>
+    <path d="M160 60 q6.5 9 0 15 q-6.5 -6 0 -15z" fill="#8fd0f7" stroke="#5aa7d6" stroke-width=".8"><animateTransform attributeName="transform" type="translate" values="0 0;0 26;0 26" keyTimes="0;.8;1" dur="1s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" keyTimes="0;.15;1" dur="1s" begin="0s" repeatCount="indefinite"/></path><path d="M168 76 q6.5 9 0 15 q-6.5 -6 0 -15z" fill="#8fd0f7" stroke="#5aa7d6" stroke-width=".8"><animateTransform attributeName="transform" type="translate" values="0 0;0 26;0 26" keyTimes="0;.8;1" dur="1s" begin="0.45s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" keyTimes="0;.15;1" dur="1s" begin="0.45s" repeatCount="indefinite"/></path><path d="M58 64 q6.5 9 0 15 q-6.5 -6 0 -15z" fill="#8fd0f7" stroke="#5aa7d6" stroke-width=".8"><animateTransform attributeName="transform" type="translate" values="0 0;0 26;0 26" keyTimes="0;.8;1" dur="1s" begin="0.25s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" keyTimes="0;.15;1" dur="1s" begin="0.25s" repeatCount="indefinite"/></path>
+    <g stroke="#f2b23a" stroke-width="3" stroke-linecap="round" fill="none"><path d="M176 20 l8 -6 M182 34 l10 -2 M40 26 l-8 -6 M36 42 l-10 -2"><animate attributeName="opacity" values="1;0;1" dur=".36s" repeatCount="indefinite"/></path></g>
+  </g></svg>
+</div>
+<script>(function(){var f=document.getElementById("bfill"),sf=document.getElementById("bsurf"),p=0,iv=setInterval(function(){p+=(92-p)*0.035;set()},100);function set(){var h=Math.round(p/100*88);f.setAttribute("y",282-h);f.setAttribute("height",h+4);sf.setAttribute("cy",282-h);sf.setAttribute("opacity",h>3?1:0)}window.bootDone=function(cb){clearInterval(iv);p=100;set();setTimeout(cb,380)}})()</script>
+
 <div class="wrap">
 
 <!-- ===== หน้าแรก ===== -->
@@ -1327,20 +1355,30 @@ async function load(){const r=await fetch(API_URL+"?t="+Date.now(),{cache:"no-st
 function isAdminUrl(){return /^#\/?admin\/?$/i.test(location.hash)||!!param("admin")}
 window.addEventListener("hashchange",()=>{if(isAdminUrl())location.reload()});
 window.addEventListener("pageshow",e=>{if(e.persisted&&isAdminUrl()&&!document.body.classList.contains("adm"))location.reload()});
+const endBoot=()=>{const rm=()=>document.documentElement.classList.remove("boot");if(window.bootDone)window.bootDone(rm);else rm()};
+async function ldLiff(){ // คืน true ถ้าต้องไปล็อกอินไลน์
+  try{if(S.cfg.liffId&&window.liff){await liff.init({liffId:S.cfg.liffId});if(!liff.isLoggedIn()){if(liff.isInClient()){liff.login();return true}throw 0}
+    const pf=await liff.getProfile();S.uid=pf.userId;S.name=pf.displayName||"";if(S.name)api({action:"line_seen",userId:S.uid,name:S.name}).catch(()=>{});setAvatar(pf.pictureUrl)}}catch(e){}
+  return false}
 async function init(){
   applyLang();
   if(isAdminUrl()){initAdmin();load().catch(()=>{});return}
-  try{await load()}catch(e){$("h-hi").textContent=t("e_load2");show("home");return}
-  try{if(S.cfg.liffId&&window.liff){await liff.init({liffId:S.cfg.liffId});if(!liff.isLoggedIn()){if(liff.isInClient()){liff.login();return}throw 0}
-    const pf=await liff.getProfile();S.uid=pf.userId;S.name=pf.displayName||"";if(S.name)api({action:"line_seen",userId:S.uid,name:S.name}).catch(()=>{});setAvatar(pf.pictureUrl)}}catch(e){}
-  const pk=param("pickup");if(pk){initPick(pk);return}
+  try{await load()}catch(e){$("h-hi").textContent=t("e_load2");show("home");endBoot();return}
+  const pk=param("pickup"),wantMine=param("mine")||location.hash==="#mine";
+  const pm=param("promo")||(location.hash.startsWith("#promo")?(location.hash==="#promo-only"?"only":location.hash==="#promo-view"?"view":"1"):"");
+  const toRooms=location.hash==="#book"||param("book");
+  const bg=ldLiff();
+  // ลิงก์ที่ไม่ต้องรู้ว่าลูกค้าเป็นใคร: ไปหน้านั้นทันที ไม่ต้องรอไลน์/โปรไฟล์
+  if(!pk&&!wantMine&&(pm||toRooms)){
+    if(pm){if(pm==="view"){S.pview=true;$("v-promo").classList.add("vo")}if(pm==="only"){S.only=true;$("p-book").onclick=()=>{S.only=false;go("rooms")}}go("promo")}
+    else{renderRoomList();show("rooms")}
+    endBoot();bg.then(async()=>{await Promise.all([loadProfile(),fetchMine()]);renderHome()}).catch(()=>{});return}
+  if(await bg){return}
+  if(pk){initPick(pk);endBoot();return}
   await Promise.all([loadProfile(),fetchMine()]);
   renderHome();
-  if(param("mine")||location.hash==="#mine"){openMine();return}
-  const pm=param("promo")||(location.hash.startsWith("#promo")?(location.hash==="#promo-only"?"only":location.hash==="#promo-view"?"view":"1"):"");
-  if(pm){if(pm==="view"){S.pview=true;$("v-promo").classList.add("vo")}if(pm==="only"){S.only=true;$("p-book").onclick=()=>{S.only=false;go("rooms")}}go("promo");return}
-  const toRooms=location.hash==="#book"||param("book");
-  if(toRooms){renderRoomList();show("rooms")}else show("home");
+  if(wantMine){await openMine();endBoot();return}
+  show("home");endBoot();
 }
 init();
 </script>
