@@ -1013,7 +1013,17 @@ function drawList(){
     <span class="note">${esc(b.id)} · ${esc(b.phone)} · แมว: ${esc(b.cat)}<br>${esc(names[b.room]||b.room)} · ${esc(b.checkin)} → ${esc(b.checkout)} (${esc(b.nights)} คืน)<br>รวม ${esc(b.total)} บาท · ต้องชำระ ${esc(b.due)} บาท (${b.option==="full"?"เต็มจำนวน":"มัดจำ"})${b.pickup?"<br>รับแมว "+esc(b.pickup)+" น.":""}${b.note?"<br>หมายเหตุ: "+esc(b.note):""}</span>
     ${b.info?`<div class="note" style="margin-top:4px">${b.info.phone2?`เบอร์สำรอง: ${esc(b.info.phone2)}<br>`:""}${(b.info.cats||[]).map(c=>`🐱 <b>${esc(c.name)}</b>${c.gender?(c.gender==="m"?" ♂":" ♀"):""}${c.age?" · "+esc(c.age):""}${c.breed?"<br>"+esc(c.breed):""}${c.neutered?" · "+(c.neutered==="y"?"ทำหมันแล้ว":"ยังไม่ทำหมัน"):""}${c.food?"<br>อาหาร: "+esc(c.food):""}${c.temper?"<br>นิสัย: "+esc(c.temper):""}${c.care?`<br><b style="color:#b54708">⚠️ ดูแลพิเศษ: ${esc(c.care)}</b>`:""}${c.vacc?`<br><a href="${esc(c.vacc)}" target="_blank" rel="noopener">📖 สมุดวัคซีน</a>`:""}`).join("<br>")}</div>`:""}
     ${b.slip?`<br><a href="${esc(b.slip)}" target="_blank" rel="noopener">เปิดสลิป</a>`:""}
-    <div class="acts">${b.status!=="ยืนยันแล้ว"&&b.status!=="ยกเลิก"?`<button class="cta sm" data-id="${esc(b.id)}" data-s="ยืนยันแล้ว">ยืนยันชำระ</button>`:""}${b.status!=="ยกเลิก"?`<button class="cta sm no" data-id="${esc(b.id)}" data-s="ยกเลิก">ยกเลิก</button>`:""}</div></div>`).join(""):`<p class='note'>${A_LIST.length?"ไม่พบรายการที่ตรงกับตัวกรอง":"ยังไม่มีรายการจอง"}</p>`;
+    <div class="acts">${b.status!=="ยืนยันแล้ว"&&b.status!=="ยกเลิก"?`<button class="cta sm" data-id="${esc(b.id)}" data-s="ยืนยันแล้ว">ยืนยันชำระ</button>`:""}${b.status!=="ยกเลิก"?`<button class="cta sm no" data-id="${esc(b.id)}" data-s="ยกเลิก">ยกเลิก</button>`:""}${b.userId?"":`<button class="cta sm no" data-lk="${esc(b.id)}">🔗 ผูกไลน์</button>`}</div><div class="lkbox" id="lk-${esc(b.id)}" hidden style="margin-top:8px"></div></div>`).join(""):`<p class='note'>${A_LIST.length?"ไม่พบรายการที่ตรงกับตัวกรอง":"ยังไม่มีรายการจอง"}</p>`;
+  res.querySelectorAll("button[data-lk]").forEach(btn=>btn.onclick=()=>{
+    const id=btn.dataset.lk,box=$("lk-"+id),b=A_LIST.find(x=>x.id===id)||{},fut=(b.checkout||"")>=ymd(new Date());
+    if(!box.hidden){box.hidden=true;return}
+    box.hidden=false;box.innerHTML=`<label>ชื่อไลน์ลูกค้า<input list="lkl-${esc(id)}" maxlength="80" autocomplete="off" placeholder="พิมพ์แล้วเลือกจากรายชื่อ"><datalist id="lkl-${esc(id)}">${A_LINEU.map(u=>`<option value="${esc(u.name)}"></option>`).join("")}</datalist></label>
+      <label style="display:flex;gap:8px;align-items:center;margin-top:6px"><input type="checkbox" class="lk-send" style="width:auto"${fut?" checked":""}> ส่งการ์ดการจองเข้าไลน์ตอนนี้${fut?"":" (การจองนี้ผ่านมาแล้ว ไม่แนะนำ)"}</label>
+      <label style="display:flex;gap:8px;align-items:center;margin-top:6px"><input type="checkbox" class="lk-all" style="width:auto" checked> ผูกการจองอื่นของเบอร์นี้ที่ยังไม่มีไลน์ด้วย</label>
+      <div class="acts" style="margin-top:8px"><button class="cta sm lk-go">บันทึก</button></div><p class="note lk-m" style="margin:6px 0 0">${A_LINEU.length?"":"ยังไม่มีรายชื่อไลน์ ลูกค้าต้องเปิดหน้าจองผ่านไลน์ก่อน"}</p>`;
+    box.querySelector(".lk-go").onclick=async()=>{const m=box.querySelector(".lk-m"),v=box.querySelector("input").value.trim();if(!v){m.textContent="กรอกชื่อไลน์ก่อน";return}
+      m.textContent="กำลังบันทึก...";const r=await api({action:"admin_link_line",password:A_PW,id,lineName:v,sendCard:box.querySelector(".lk-send").checked,all:box.querySelector(".lk-all").checked}).catch(()=>({ok:false,error:"เชื่อมต่อไม่ได้"}));
+      if(r.ok){m.textContent=`ผูกกับ "${r.name}" แล้ว (${r.linked} รายการ)`;setTimeout(loadAdmin,900)}else m.textContent=r.error||"บันทึกไม่สำเร็จ"}});
   res.querySelectorAll("button[data-id]").forEach(btn=>btn.onclick=async()=>{
     if(btn.dataset.s==="ยกเลิก"&&!confirm("ยืนยันยกเลิกการจองนี้?"))return;
     btn.disabled=true;const r=await api({action:"admin_set",password:A_PW,id:btn.dataset.id,status:btn.dataset.s}).catch(()=>({ok:false}));
@@ -1315,7 +1325,7 @@ async function init(){
   applyLang();
   if(isAdminUrl()){initAdmin();load().catch(()=>{});return}
   try{await load()}catch(e){$("h-hi").textContent=t("e_load2");show("home");return}
-  try{if(S.cfg.liffId&&window.liff){await liff.init({liffId:S.cfg.liffId});if(!liff.isLoggedIn()){liff.login();return}
+  try{if(S.cfg.liffId&&window.liff){await liff.init({liffId:S.cfg.liffId});if(!liff.isLoggedIn()){if(liff.isInClient()){liff.login();return}throw 0}
     const pf=await liff.getProfile();S.uid=pf.userId;S.name=pf.displayName||"";if(S.name)api({action:"line_seen",userId:S.uid,name:S.name}).catch(()=>{});setAvatar(pf.pictureUrl)}}catch(e){}
   const pk=param("pickup");if(pk){initPick(pk);return}
   await Promise.all([loadProfile(),fetchMine()]);
