@@ -306,6 +306,7 @@ input,textarea,select{width:100%;padding:11px;border-radius:14px;border:1px soli
  .bars{height:150px}
 }
 @media(min-width:600px) and (max-width:959px){body.adm .wrap{max-width:760px}}
+#v-promo.vo .acts2 [data-go]{display:none}#v-promo.vo .rp{pointer-events:none;cursor:default}
 .thumb{position:relative;flex:none}.thumb button{position:absolute;top:2px;right:2px;border:0;background:rgba(0,0,0,.6);color:#fff;width:24px;height:24px;border-radius:50%;cursor:pointer}
 .strip{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:2px}
 .strip img{height:80px;width:auto;border-radius:12px;flex:none;background:var(--full)}
@@ -397,6 +398,7 @@ input,textarea,select{width:100%;padding:11px;border-radius:14px;border:1px soli
 <div id="v-promo" hidden>
   <div class="ftabs" id="p-tabs"></div>
   <div id="pr-list"></div>
+  <div id="p-cta" hidden style="position:sticky;bottom:14px;margin-top:14px"><button class="cta" id="p-book" data-i18n="book_now"></button></div>
 </div>
 
 <!-- ===== แต้มสะสม ===== -->
@@ -587,7 +589,7 @@ async function api(o){const r=await fetch(API_URL,{method:"POST",body:JSON.strin
 const VIEWS=["home","services","shuttle","rules","rooms","book","mine","promo","points","profile","prep","pay","done","pick","admin"],NAVV=["home","services","shuttle","rules","rooms","book","mine","promo","points","profile","prep"];
 const NAVMAP={rooms:"services",book:"services",shuttle:"services",rules:"services",prep:"home",profile:"home"};
 function show(v){S.cur=v;VIEWS.forEach(x=>$("v-"+x).hidden=x!==v);
-  $("bnav").hidden=!NAVV.includes(v);
+  $("bnav").hidden=S.only||S.view||!NAVV.includes(v);$("p-cta").hidden=!(S.only&&v==="promo");
   const m=NAVMAP[v]||v;
   document.querySelectorAll("#bnav button").forEach(b=>b.classList.toggle("on",b.dataset.n===m));scrollTo(0,0)}
 function go(v){
@@ -1284,6 +1286,8 @@ async function init(){
   await Promise.all([loadProfile(),fetchMine()]);
   renderHome();
   if(param("mine")||location.hash==="#mine"){openMine();return}
+  const pm=param("promo")||(location.hash.startsWith("#promo")?(location.hash==="#promo-only"?"only":location.hash==="#promo-view"?"view":"1"):"");
+  if(pm){if(pm==="view"){S.view=true;$("v-promo").classList.add("vo")}if(pm==="only"){S.only=true;$("p-book").onclick=()=>{S.only=false;go("rooms")}}go("promo");return}
   const toRooms=location.hash==="#book"||param("book");
   if(toRooms){renderRoomList();show("rooms")}else show("home");
 }
