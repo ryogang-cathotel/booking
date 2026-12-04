@@ -109,7 +109,7 @@ input,textarea,select{width:100%;padding:11px;border-radius:14px;border:1px soli
 .hb2 svg{width:22px;height:22px}
 .hb2 .dot{position:absolute;top:8px;right:9px;width:9px;height:9px;border-radius:50%;background:var(--pink);border:2px solid #fff}
 .pb2{position:absolute;right:-3px;bottom:-3px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;font-size:.8rem}
-.bnav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px));z-index:5;box-shadow:0 -4px 16px rgba(45,67,115,.07)}
+.bnav{position:fixed;left:0;right:0;bottom:0;transform:translateZ(0);will-change:transform;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px));z-index:5;box-shadow:0 -4px 16px rgba(45,67,115,.07)}
 .bnav button{border:0;background:none;font-size:.74rem;color:var(--navtx);display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;min-width:60px;position:relative;font-weight:600}
 .bnav button.on{color:var(--navon);font-weight:700}.bnav button.on::after{content:"";width:6px;height:6px;border-radius:50%;background:#2f5be0;position:absolute;bottom:-6px}
 .bnav .ic2{width:28px;height:28px}.bnav i{font-style:normal}
@@ -592,10 +592,14 @@ let P={name:"",phone:"",phone2:"",cats:[]},MINE=null;
 async function api(o){const r=await fetch(API_URL,{method:"POST",body:JSON.stringify(o)});return r.json()}
 const VIEWS=["home","services","shuttle","rules","rooms","book","mine","promo","points","profile","prep","pay","done","pick","admin"],NAVV=["home","services","shuttle","rules","rooms","book","mine","promo","points","profile","prep"];
 const NAVMAP={rooms:"services",book:"services",shuttle:"services",rules:"services",prep:"home",profile:"home"};
+function nudgeNav(){const n=$("bnav");if(!n||n.hidden)return;n.style.display="none";void n.offsetHeight;n.style.display=""}
+["resize","orientationchange","pageshow","focus"].forEach(e=>window.addEventListener(e,()=>setTimeout(nudgeNav,60)));
+if(window.visualViewport)visualViewport.addEventListener("resize",()=>setTimeout(nudgeNav,60));
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(nudgeNav,60)});
 function show(v){S.cur=v;VIEWS.forEach(x=>$("v-"+x).hidden=x!==v);
   $("bnav").hidden=S.only||S.pview||!NAVV.includes(v);$("p-cta").hidden=!(S.only&&v==="promo");
   const m=NAVMAP[v]||v;
-  document.querySelectorAll("#bnav button").forEach(b=>b.classList.toggle("on",b.dataset.n===m));scrollTo(0,0)}
+  document.querySelectorAll("#bnav button").forEach(b=>b.classList.toggle("on",b.dataset.n===m));scrollTo(0,0);requestAnimationFrame(nudgeNav);setTimeout(nudgeNav,250);setTimeout(nudgeNav,900)}
 function go(v){
   if(v==="mine")return openMine();
   if(v==="home")renderHome();if(v==="services")renderServices();if(v==="shuttle")renderLines("sh-body","shuttle");if(v==="rules")renderLines("ru-body","rules");if(v==="rooms")renderRoomList();if(v==="promo")renderPromo();if(v==="points")renderPoints();if(v==="profile")renderProfile();
