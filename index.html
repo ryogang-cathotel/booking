@@ -2,6 +2,8 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
+<script>(function(){if(/^#\/?admin\/?$/i.test(location.hash)||/[?&]admin=/.test(location.search))document.documentElement.className+=" isadm"})()</script>
+<style>html.isadm [id^="v-"]:not(#v-admin),html.isadm #bnav{display:none!important}html.isadm body::before{content:"กำลังเปิดระบบหลังบ้าน...";display:block;text-align:center;padding:60px 16px;color:#2b3a67;font-family:Prompt,sans-serif}html.isadm.adm-on body::before{display:none}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>จองห้องพัก เหมียวเหมียว เรียวกัง</title>
@@ -366,6 +368,8 @@ input,textarea,select{width:100%;padding:11px;border-radius:14px;border:1px soli
     <label><span data-i18n="f_cat"></span><input id="f-cat"></label>
     <div class="chips" id="f-chips"></div>
     <div id="f-ncwrap" hidden><label><span data-i18n="f_ncat"></span><select id="f-ncat"></select></label><p class="note" id="f-nchint" style="margin:4px 0 0"></p></div>
+    <label><span data-i18n="cam_l"></span><select id="f-cam"></select></label>
+    <div><label><span data-i18n="sh_l"></span><select id="f-sh"></select></label><p class="note" id="f-shhint" style="margin:4px 0 0" hidden data-i18n="sh_hint"></p></div>
     <label><span data-i18n="f_note"></span><textarea id="f-note" rows="2"></textarea></label>
     <label><span data-i18n="f_code"></span></label>
     <div style="display:flex;gap:8px"><input id="f-code" style="margin:0;text-transform:uppercase" autocapitalize="characters"><button class="cta sm no" id="f-apply" data-i18n="apply" style="flex:none"></button></div>
@@ -519,7 +523,7 @@ th:{hello:"สวัสดีค่ะ",hi:"สวัสดี, {n}",cta:"จอ
  n_home:"หน้าแรก",n_service:"บริการ",n_mine:"คิวของฉัน",n_promo:"โปรโมชั่น",n_points:"แต้มสะสม",
  next_b:"การจองถัดไป",detail:"ดูรายละเอียด",no_cat:"ยังไม่มีข้อมูลแมว กดเพื่อเพิ่ม",male:"♂ ชาย",female:"♀ หญิง",
  pts_h:"แต้มสะสมของคุณ",pts_u:"แต้ม",pts_rule:"ทุก 100 บาท = 1 แต้ม",pts_hist:"ประวัติการได้รับแต้ม",pts_none:"ยังไม่มีแต้ม เริ่มสะสมเมื่อการจองได้รับการยืนยัน",pts_shop:"ร้านปรับแต้ม",mine_find:"ไม่เห็นการจองของคุณ? ใส่เบอร์โทรที่ใช้จองเพื่อค้นหา",mine_find_go:"ค้นหา",pts_note:"แต้มคิดจากยอดการจองที่ร้านยืนยันแล้ว หากต้องการแลกแต้ม แจ้งร้านได้เลย ร้านจะหักแต้มให้และแจ้งยอดคงเหลือ",
- rooms_h:"ห้องพัก",size_l:"ขนาดห้อง",owner_h:"👤 ข้อมูลเจ้าของ",breed_l:"สายพันธุ์ / สีขน",breed_ph:"เช่น สก็อตติช โฟลด์ สีส้ม",neut_l:"ทำหมันแล้วหรือยัง",neut_y:"ทำหมันแล้ว",neut_n:"ยังไม่ได้ทำ",food_l:"อาหารที่กิน / อาหารที่แพ้",food_ph:"เช่น กินเม็ดยี่ห้อ... วันละ 2 มื้อ แพ้ปลาทูน่า",tm_h:"ข้อตกลงการเข้าพัก",tm_sub:"กรุณาอ่านและกดยอมรับก่อนยืนยันการจอง",tm_agree:"ข้าพเจ้าได้อ่านและยอมรับข้อตกลงการเข้าพักข้างต้น",tm_ok:"ยอมรับและยืนยันการจอง",tm_back:"กลับไปแก้ไข",e_terms:"กรุณายอมรับข้อตกลงการเข้าพัก",pr_reg:"โปรโมชั่นประจำร้าน",pr_ny:"โปรโมชั่นพิเศษ",pr_off:"ลด",pr_early:"จองล่วงหน้า ลดเพิ่ม",pr_bookby:"จองและมัดจำภายใน {d} · ใช้ร่วมกับทุกโปรได้",pr_multi:"พักหลายคืน ยิ่งคุ้ม!",pr_n_rng:"{a}–{b} คืน",pr_n_up:"{a} คืนขึ้นไป",pr_stay:"เข้าพักได้ระหว่างวันที่",pr_poster:"🖼️ ดูโปสเตอร์",pr_note:"💡 ส่วนลดหลักใช้ได้ครั้งละ 1 โปร ระบบเลือกอันที่ลดมากที่สุดให้อัตโนมัติ (รวมโค้ดคูปองด้วย) ส่วนโปรจองล่วงหน้าใช้ร่วมกับทุกโปรได้",pr_call:"สอบถามเพิ่มเติม / จองห้องพัก",disc_code:"โค้ด {c}",svc_h:"บริการ",svc_sub:"เลือกบริการที่ต้องการ",svc1:"รับฝากน้องแมว",svc1s:"เลือกห้องและวันเข้าพัก จองได้เลย",svc2:"บริการรับส่งน้องแมว",svc2s:"ดูรายละเอียดและสอบถามบริการ",svc3:"กฎการฝากน้อง",svc3s:"ข้อควรรู้ก่อนพาน้องมาฝาก",svc_none:"ทางร้านจะอัปเดตรายละเอียดเร็วๆ นี้ สอบถามได้ทางแชทร้านค่ะ",svc_chat:"💬 สอบถามทางแชท",back:"‹ กลับ",rules_prep:"สิ่งที่ต้องเตรียมมาด้วย",f_phone2:"เบอร์สำรอง (ญาติ/คนใกล้ชิด ใช้ติดต่อกรณีติดต่อเจ้าของไม่ได้)",temper_l:"นิสัยน้องคร่าวๆ",temper_ph:"เช่น ขี้อาย ชอบอยู่เงียบๆ กลัวเสียงดัง",care_l:"ต้องดูแลเป็นพิเศษไหม (เช่น ให้ยา)",care_no:"ไม่ต้อง",care_yes:"ต้อง",care_ph:"เช่น ยาชื่ออะไร วันละกี่ครั้ง ก่อน/หลังอาหาร หรืออาการที่ต้องระวัง",vacc_l:"สมุดวัคซีน",vacc_up:"📷 อัปโหลดรูปสมุดวัคซีน",vacc_re:"📷 เปลี่ยนรูป",vacc_ok:"✅ อัปโหลดแล้ว",vacc_none:"ยังไม่ได้อัปโหลด",vacc_note:"รูปสมุดวัคซีนร้านเท่านั้นที่เห็น (ถ่ายหน้าที่มีรายการวัคซีนให้ชัด)",e_load3:"โหลดข้อมูลห้องไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่",retry:"ลองใหม่",f_ncat:"จำนวนแมวที่เข้าพัก",nc_n:"{n} ตัว",nc_hint:"แมวตัวที่ {k} เพิ่ม {x} บาท{u}",nc_u_night:"/คืน",nc_u_stay:"/การเข้าพัก",s_extra:"ค่าแมวเพิ่ม {n} ตัว",pets_l:"แนะนำ {n} ตัว",rooms_sub:"ดูแลน้องแมวด้วยความใส่ใจ เหมือนอยู่บ้านเลยนะ",all:"ทั้งหมด",from:"เริ่มต้น",per_night:"/ คืน",book_it:"จองเลย →",amen_h:"สิ่งอำนวยความสะดวก",no_rooms:"ยังไม่มีห้องในหมวดนี้",photos:"{n} รูป",
+ cam_l:"บริการกล้องดูน้องแมว",cam_no:"ไม่รับกล้อง",cam_yes:"รับกล้อง (+{f} บาท / การเข้าพัก)",cam_free:"รับกล้อง (ฟรีสำหรับห้องนี้)",s_cam:"ค่าบริการกล้อง",s_cam_free:"บริการกล้อง (ฟรี)",sh_l:"บริการรับ-ส่งน้องแมว",sh_no:"ไม่ใช้บริการ",sh_pick:"ให้ไปรับที่บ้าน",sh_drop:"ให้ไปส่งที่บ้าน",sh_both:"รับ-ส่งทั้งไปและกลับ",sh_hint:"ค่ารับส่งคิดตามระยะทาง ทางร้านจะแจ้งราคาทางแชทหลังรับจอง (ยังไม่รวมในยอดนี้)",s_sh:"บริการรับส่ง",s_sh_later:"ร้านแจ้งราคาทางแชท", rooms_h:"ห้องพัก",size_l:"ขนาดห้อง",owner_h:"👤 ข้อมูลเจ้าของ",breed_l:"สายพันธุ์ / สีขน",breed_ph:"เช่น สก็อตติช โฟลด์ สีส้ม",neut_l:"ทำหมันแล้วหรือยัง",neut_y:"ทำหมันแล้ว",neut_n:"ยังไม่ได้ทำ",food_l:"อาหารที่กิน / อาหารที่แพ้",food_ph:"เช่น กินเม็ดยี่ห้อ... วันละ 2 มื้อ แพ้ปลาทูน่า",tm_h:"ข้อตกลงการเข้าพัก",tm_sub:"กรุณาอ่านและกดยอมรับก่อนยืนยันการจอง",tm_agree:"ข้าพเจ้าได้อ่านและยอมรับข้อตกลงการเข้าพักข้างต้น",tm_ok:"ยอมรับและยืนยันการจอง",tm_back:"กลับไปแก้ไข",e_terms:"กรุณายอมรับข้อตกลงการเข้าพัก",pr_reg:"โปรโมชั่นประจำร้าน",pr_ny:"โปรโมชั่นพิเศษ",pr_off:"ลด",pr_early:"จองล่วงหน้า ลดเพิ่ม",pr_bookby:"จองและมัดจำภายใน {d} · ใช้ร่วมกับทุกโปรได้",pr_multi:"พักหลายคืน ยิ่งคุ้ม!",pr_n_rng:"{a}–{b} คืน",pr_n_up:"{a} คืนขึ้นไป",pr_stay:"เข้าพักได้ระหว่างวันที่",pr_poster:"🖼️ ดูโปสเตอร์",pr_note:"💡 ส่วนลดหลักใช้ได้ครั้งละ 1 โปร ระบบเลือกอันที่ลดมากที่สุดให้อัตโนมัติ (รวมโค้ดคูปองด้วย) ส่วนโปรจองล่วงหน้าใช้ร่วมกับทุกโปรได้",pr_call:"สอบถามเพิ่มเติม / จองห้องพัก",disc_code:"โค้ด {c}",svc_h:"บริการ",svc_sub:"เลือกบริการที่ต้องการ",svc1:"รับฝากน้องแมว",svc1s:"เลือกห้องและวันเข้าพัก จองได้เลย",svc2:"บริการรับส่งน้องแมว",svc2s:"ดูรายละเอียดและสอบถามบริการ",svc3:"กฎการฝากน้อง",svc3s:"ข้อควรรู้ก่อนพาน้องมาฝาก",svc_none:"ทางร้านจะอัปเดตรายละเอียดเร็วๆ นี้ สอบถามได้ทางแชทร้านค่ะ",svc_chat:"💬 สอบถามทางแชท",back:"‹ กลับ",rules_prep:"สิ่งที่ต้องเตรียมมาด้วย",f_phone2:"เบอร์สำรอง (ญาติ/คนใกล้ชิด ใช้ติดต่อกรณีติดต่อเจ้าของไม่ได้)",temper_l:"นิสัยน้องคร่าวๆ",temper_ph:"เช่น ขี้อาย ชอบอยู่เงียบๆ กลัวเสียงดัง",care_l:"ต้องดูแลเป็นพิเศษไหม (เช่น ให้ยา)",care_no:"ไม่ต้อง",care_yes:"ต้อง",care_ph:"เช่น ยาชื่ออะไร วันละกี่ครั้ง ก่อน/หลังอาหาร หรืออาการที่ต้องระวัง",vacc_l:"สมุดวัคซีน",vacc_up:"📷 อัปโหลดรูปสมุดวัคซีน",vacc_re:"📷 เปลี่ยนรูป",vacc_ok:"✅ อัปโหลดแล้ว",vacc_none:"ยังไม่ได้อัปโหลด",vacc_note:"รูปสมุดวัคซีนร้านเท่านั้นที่เห็น (ถ่ายหน้าที่มีรายการวัคซีนให้ชัด)",e_load3:"โหลดข้อมูลห้องไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่",retry:"ลองใหม่",f_ncat:"จำนวนแมวที่เข้าพัก",nc_n:"{n} ตัว",nc_hint:"แมวตัวที่ {k} เพิ่ม {x} บาท{u}",nc_u_night:"/คืน",nc_u_stay:"/การเข้าพัก",s_extra:"ค่าแมวเพิ่ม {n} ตัว",pets_l:"แนะนำ {n} ตัว",rooms_sub:"ดูแลน้องแมวด้วยความใส่ใจ เหมือนอยู่บ้านเลยนะ",all:"ทั้งหมด",from:"เริ่มต้น",per_night:"/ คืน",book_it:"จองเลย →",amen_h:"สิ่งอำนวยความสะดวก",no_rooms:"ยังไม่มีห้องในหมวดนี้",photos:"{n} รูป",
  book_h:"🐱 เลือกวันเข้าพัก",chg_room:"เปลี่ยนห้อง",price_n:"{p} บาท/คืน",
  tap_in:"แตะวันเช็คอิน แล้วแตะวันเช็คเอาท์",in_:"เช็คอิน {a} แตะวันเช็คเอาท์",range:"{a} ถึง {b} ({n} คืน)",full_day:"เต็ม",range_full:"ช่วงนี้มีคืนที่ห้องเต็ม เลือกช่วงอื่น",
  guest:"ข้อมูลผู้จอง",f_name:"ชื่อผู้จอง",f_phone:"เบอร์โทร",f_cat:"ชื่อน้องแมว (และจำนวน)",f_note:"หมายเหตุ (โรคประจำตัว/อาหาร ถ้ามี)",f_code:"โค้ดส่วนลด (ถ้ามี)",apply:"ใช้โค้ด",code_ok:"ใช้โค้ดแล้ว ลด {d} บาท ✅",code_bad:"โค้ดไม่ถูกต้องหรือหมดอายุ",
@@ -547,7 +551,7 @@ en:{hello:"Hello",hi:"Hello, {n}",cta:"Book a room",cta_sub:"Choose your room an
  n_home:"Home",n_service:"Services",n_mine:"My bookings",n_promo:"Promotions",n_points:"Points",
  next_b:"Next booking",detail:"Details",no_cat:"No cat info yet, tap to add",male:"♂ Male",female:"♀ Female",
  pts_h:"Your points",pts_u:"pts",pts_rule:"Every 100 THB = 1 point",pts_hist:"Points history",pts_none:"No points yet. You earn points once a booking is confirmed.",pts_shop:"Shop adjustment",mine_find:"Can't see your booking? Enter the phone number you booked with",mine_find_go:"Search",pts_note:"Points are based on bookings confirmed by the shop. To redeem points, just tell the shop and they will deduct them and confirm your balance.",
- rooms_h:"Rooms",size_l:"Size",owner_h:"👤 Owner details",breed_l:"Breed / coat colour",breed_ph:"e.g. Scottish Fold, orange",neut_l:"Neutered / spayed?",neut_y:"Yes",neut_n:"Not yet",food_l:"Food / allergies",food_ph:"e.g. dry food brand, 2 meals a day, allergic to tuna",tm_h:"Boarding agreement",tm_sub:"Please read and accept before confirming your booking",tm_agree:"I have read and accept the boarding agreement above",tm_ok:"Accept & confirm booking",tm_back:"Go back and edit",e_terms:"Please accept the boarding agreement",pr_reg:"Shop promotions",pr_ny:"Special promotion",pr_off:"OFF",pr_early:"Book early, extra",pr_bookby:"Book and pay deposit by {d} · stacks with every promo",pr_multi:"Stay longer, save more!",pr_n_rng:"{a}–{b} nights",pr_n_up:"{a}+ nights",pr_stay:"Stay between",pr_poster:"🖼️ View poster",pr_note:"💡 One main discount applies per booking (the best one is chosen automatically, coupon codes included). The early-booking promo stacks with all of them.",pr_call:"Enquiries / bookings",disc_code:"Code {c}",svc_h:"Services",svc_sub:"Choose a service",svc1:"Cat boarding",svc1s:"Pick a room and dates to book",svc2:"Pick-up & drop-off service",svc2s:"Details and enquiries",svc3:"Boarding rules",svc3s:"Good to know before you bring your cat",svc_none:"We will update the details soon. Please ask us in chat.",svc_chat:"💬 Ask in chat",back:"‹ Back",rules_prep:"Please bring",f_phone2:"Backup phone (relative/friend, in case we cannot reach you)",temper_l:"Personality",temper_ph:"e.g. shy, likes quiet, scared of loud noise",care_l:"Needs special care? (e.g. medicine)",care_no:"No",care_yes:"Yes",care_ph:"e.g. medicine name, times per day, before/after meals, or things to watch for",vacc_l:"Vaccine book",vacc_up:"📷 Upload vaccine book photo",vacc_re:"📷 Change photo",vacc_ok:"✅ Uploaded",vacc_none:"Not uploaded yet",vacc_note:"Only the shop can see this photo (please make the vaccine page clear)",e_load3:"Could not load rooms. Please check your connection and try again.",retry:"Retry",f_ncat:"Number of cats",nc_n:"{n} cat(s)",nc_hint:"Cat #{k}: +{x} baht{u}",nc_u_night:" / night",nc_u_stay:" / stay",s_extra:"Extra for {n} more cat(s)",pets_l:"Recommended: {n} cat(s)",rooms_sub:"Caring for your cat like home",all:"All",from:"From",per_night:"/ night",book_it:"Book →",amen_h:"Facilities",no_rooms:"No rooms in this category",photos:"{n} photos",
+ cam_l:"Camera service (watch your cat)",cam_no:"No camera",cam_yes:"Camera (+{f} baht / stay)",cam_free:"Camera (free for this room)",s_cam:"Camera service",s_cam_free:"Camera service (free)",sh_l:"Pick-up / drop-off service",sh_no:"Not needed",sh_pick:"Pick up from home",sh_drop:"Drop off at home",sh_both:"Both ways",sh_hint:"Fee depends on distance. We will confirm the price in chat (not included in this total).",s_sh:"Pick-up / drop-off",s_sh_later:"price confirmed in chat", rooms_h:"Rooms",size_l:"Size",owner_h:"👤 Owner details",breed_l:"Breed / coat colour",breed_ph:"e.g. Scottish Fold, orange",neut_l:"Neutered / spayed?",neut_y:"Yes",neut_n:"Not yet",food_l:"Food / allergies",food_ph:"e.g. dry food brand, 2 meals a day, allergic to tuna",tm_h:"Boarding agreement",tm_sub:"Please read and accept before confirming your booking",tm_agree:"I have read and accept the boarding agreement above",tm_ok:"Accept & confirm booking",tm_back:"Go back and edit",e_terms:"Please accept the boarding agreement",pr_reg:"Shop promotions",pr_ny:"Special promotion",pr_off:"OFF",pr_early:"Book early, extra",pr_bookby:"Book and pay deposit by {d} · stacks with every promo",pr_multi:"Stay longer, save more!",pr_n_rng:"{a}–{b} nights",pr_n_up:"{a}+ nights",pr_stay:"Stay between",pr_poster:"🖼️ View poster",pr_note:"💡 One main discount applies per booking (the best one is chosen automatically, coupon codes included). The early-booking promo stacks with all of them.",pr_call:"Enquiries / bookings",disc_code:"Code {c}",svc_h:"Services",svc_sub:"Choose a service",svc1:"Cat boarding",svc1s:"Pick a room and dates to book",svc2:"Pick-up & drop-off service",svc2s:"Details and enquiries",svc3:"Boarding rules",svc3s:"Good to know before you bring your cat",svc_none:"We will update the details soon. Please ask us in chat.",svc_chat:"💬 Ask in chat",back:"‹ Back",rules_prep:"Please bring",f_phone2:"Backup phone (relative/friend, in case we cannot reach you)",temper_l:"Personality",temper_ph:"e.g. shy, likes quiet, scared of loud noise",care_l:"Needs special care? (e.g. medicine)",care_no:"No",care_yes:"Yes",care_ph:"e.g. medicine name, times per day, before/after meals, or things to watch for",vacc_l:"Vaccine book",vacc_up:"📷 Upload vaccine book photo",vacc_re:"📷 Change photo",vacc_ok:"✅ Uploaded",vacc_none:"Not uploaded yet",vacc_note:"Only the shop can see this photo (please make the vaccine page clear)",e_load3:"Could not load rooms. Please check your connection and try again.",retry:"Retry",f_ncat:"Number of cats",nc_n:"{n} cat(s)",nc_hint:"Cat #{k}: +{x} baht{u}",nc_u_night:" / night",nc_u_stay:" / stay",s_extra:"Extra for {n} more cat(s)",pets_l:"Recommended: {n} cat(s)",rooms_sub:"Caring for your cat like home",all:"All",from:"From",per_night:"/ night",book_it:"Book →",amen_h:"Facilities",no_rooms:"No rooms in this category",photos:"{n} photos",
  book_h:"🐱 Choose your dates",chg_room:"Change room",price_n:"{p} THB/night",
  tap_in:"Tap check-in, then tap check-out",in_:"Check-in {a}, now tap check-out",range:"{a} to {b} ({n} nights)",full_day:"Full",range_full:"Some nights in this range are full. Pick other dates.",
  guest:"Guest details",f_name:"Your name",f_phone:"Phone number",f_cat:"Cat name(s)",f_note:"Notes (health / food, if any)",f_code:"Discount code (optional)",apply:"Apply",code_ok:"Code applied, {d} THB off ✅",code_bad:"Invalid or expired code",
@@ -822,6 +826,13 @@ $("f-chips").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!
 $("f-cat").addEventListener("input",()=>{markChips();if(S.b)updTotals()});
 $("f-ncat").addEventListener("change",updTotals);
 function ncOf(){const r=roomObj(),mx=Math.max(1,parseInt(r.maxCats,10)||1);let n=parseInt($("f-ncat").value,10)||1;return Math.max(1,Math.min(mx,n))}
+function camFree(){return((S.cfg&&S.cfg.camFree)||[]).indexOf(S.room)>=0}
+function camFeeC(){return $("f-cam").value==="1"?(camFree()?0:+(S.cfg&&S.cfg.cameraFee)||0):0}
+function syncOpts(){const cc=$("f-cam"),cv=cc.value||"0",f=(S.cfg&&S.cfg.cameraFee)||0;
+  cc.innerHTML=`<option value="0">${t("cam_no")}</option><option value="1">${camFree()?t("cam_free"):t("cam_yes",{f})}</option>`;cc.value=cv;
+  const sc=$("f-sh"),sv=sc.value||"none";sc.innerHTML=[["none","sh_no"],["pickup","sh_pick"],["dropoff","sh_drop"],["both","sh_both"]].map(([k,l])=>`<option value="${k}">${t(l)}</option>`).join("");sc.value=sv;
+  $("f-shhint").hidden=sv==="none"}
+$("f-cam").addEventListener("change",()=>{if(S.b)updTotals()});$("f-sh").addEventListener("change",()=>{if(S.b)updTotals()});
 function syncNc(){const r=roomObj(),mx=Math.max(1,parseInt(r.maxCats,10)||1);$("f-ncwrap").hidden=mx<2;if(mx<2){$("f-ncat").innerHTML="";return}
   const cur=Math.min(mx,Math.max(parseInt($("f-ncat").value,10)||1,catList().length||1));
   $("f-ncat").innerHTML=Array.from({length:mx},(_,i)=>`<option value="${i+1}"${i+1===cur?" selected":""}>${t("nc_n",{n:i+1})}</option>`).join("");
@@ -842,12 +853,12 @@ function autoDiscC(gross,n,ci){ // ต้องตรงกับ autoDisc_ ใ�
   let left=gross;lines.forEach(l=>{l.amount=Math.max(0,Math.min(l.amount,left));left-=l.amount});
   return{lines:lines.filter(l=>l.amount>0),total:gross-left}}
 function totals(){const r=roomObj(),n=nightsOf().length,gross=r.price*n,ad=autoDiscC(gross,n,S.a?key(S.a):""),disc=ad.total,
-  nc=ncOf(),inc=Math.max(1,parseInt(r.incCats,10)||1),xn=Math.max(0,nc-inc),extra=xn*(+r.extraCat||0)*(S.cfg.extraPer==="stay"?1:n),tot=gross-disc+extra;
-  return{n,gross,disc,lines:ad.lines,extra,xn,tot,dep:Math.round(tot*S.cfg.deposit/100)}}
-function updTotals(){if(!S.room||!S.b)return;syncNc();const x=totals();
+  nc=ncOf(),inc=Math.max(1,parseInt(r.incCats,10)||1),xn=Math.max(0,nc-inc),extra=xn*(+r.extraCat||0)*(S.cfg.extraPer==="stay"?1:n),cam=camFeeC(),tot=gross-disc+extra+cam;
+  return{n,gross,disc,lines:ad.lines,extra,xn,cam,tot,dep:Math.round(tot*S.cfg.deposit/100)}}
+function updTotals(){if(!S.room||!S.b)return;syncNc();syncOpts();const x=totals();
   $("t-dep").textContent=x.dep+" "+t("baht")+" ("+S.cfg.deposit+"%)";$("t-full").textContent=x.tot+" "+t("baht");
   const pay=S.opt==="full"?x.tot:x.dep;
-  $("sum").innerHTML=`<div class="sumline"><span>${t("s_gross",{n:x.n})}</span><span>${x.gross} ${t("baht")}</span></div>${x.extra?`<div class="sumline"><span>${t("s_extra",{n:x.xn})}</span><span>+${x.extra} ${t("baht")}</span></div>`:""}${x.lines.map(l=>`<div class="sumline" style="color:#2b7a45"><span>${t("s_disc")}: ${esc(l.title)}</span><span>-${l.amount} ${t("baht")}</span></div>`).join("")}<div class="sumline"><b>${t("s_total")}</b><b>${x.tot} ${t("baht")}</b></div><div class="sumline" style="color:var(--navy)"><b>${t("s_pay")}</b><b>${pay} ${t("baht")}</b></div>`}
+  $("sum").innerHTML=`<div class="sumline"><span>${t("s_gross",{n:x.n})}</span><span>${x.gross} ${t("baht")}</span></div>${x.extra?`<div class="sumline"><span>${t("s_extra",{n:x.xn})}</span><span>+${x.extra} ${t("baht")}</span></div>`:""}${x.lines.map(l=>`<div class="sumline" style="color:#2b7a45"><span>${t("s_disc")}: ${esc(l.title)}</span><span>-${l.amount} ${t("baht")}</span></div>`).join("")}${$("f-cam").value==="1"?`<div class="sumline"><span>${camFree()?t("s_cam_free"):t("s_cam")}</span><span>${camFree()?"0":"+"+x.cam} ${t("baht")}</span></div>`:""}${$("f-sh").value!=="none"?`<div class="sumline"><span>${t("s_sh")}: ${t({pickup:"sh_pick",dropoff:"sh_drop",both:"sh_both"}[$("f-sh").value])}</span><span>${t("s_sh_later")}</span></div>`:""}<div class="sumline"><b>${t("s_total")}</b><b>${x.tot} ${t("baht")}</b></div><div class="sumline" style="color:var(--navy)"><b>${t("s_pay")}</b><b>${pay} ${t("baht")}</b></div>`}
 function setOpt(v){S.opt=v;document.querySelector('input[value="'+v+'"]').checked=true;$("o-dep").classList.toggle("on",v==="deposit");$("o-full").classList.toggle("on",v==="full");updTotals()}
 $("o-dep").onclick=()=>setOpt("deposit");$("o-full").onclick=()=>setOpt("full");
 $("prev").onclick=()=>{S.view=new Date(S.view.getFullYear(),S.view.getMonth()-1,1);renderCal()};
@@ -873,7 +884,7 @@ $("go").onclick=async()=>{
   $("go").disabled=true;
   if(!await askTerms()){$("go").disabled=false;m.textContent="";return}
   m.textContent=t("booking");
-  try{const j=await api({action:"create",agree:true,room:S.room,checkin:key(S.a),checkout:key(S.b),name,phone,cat,note:$("f-note").value,option:S.opt,userId:S.uid,code:S.coupon?S.coupon.code:"",ncats:ncOf()});
+  try{const j=await api({action:"create",agree:true,room:S.room,checkin:key(S.a),checkout:key(S.b),name,phone,cat,note:$("f-note").value,option:S.opt,userId:S.uid,code:S.coupon?S.coupon.code:"",ncats:ncOf(),camera:$("f-cam").value,shuttle:$("f-sh").value});
     if(!j.ok){m.textContent=j.error==="full"?t("e_full"):(j.error||t("e_book"));if(j.error==="full")await load();$("go").disabled=false;return}
     S.bk=j;lsSet("rg_phone",phone.replace(/\D/g,""));
     api({action:"profile_save",userId:S.uid,phone,name,merge:true,cats:catList().map(n=>({name:n,photo:""}))}).then(r=>{if(r&&r.ok&&r.profile)P=r.profile}).catch(()=>{});
@@ -941,7 +952,7 @@ function initPick(id){
 // ===== แอดมิน (ภาษาไทยเท่านั้น) =====
 let A_PW="";
 const A_NAV=[["list","การจอง","list"],["new","เพิ่มการจอง","plus"],["cal","ปฏิทินห้อง","cal"],["dash","สรุปรายได้","chart"],["pts","แต้มสะสม","star"],["rooms","จัดการห้อง","bed"],["promo","โปรโมชั่น/คูปอง","tag"],["line","เชื่อมต่อ LINE","chk"]];
-function initAdmin(){show("admin");document.body.classList.add("adm");$("a-load").onclick=loadAdmin;
+function initAdmin(){show("admin");document.documentElement.classList.add("adm-on");document.documentElement.classList.remove("isadm");document.body.classList.add("adm");$("a-load").onclick=loadAdmin;
   $("a-pw").addEventListener("keydown",e=>{if(e.key==="Enter")loadAdmin()});
   $("a-tabs").innerHTML=`<div class="sb-h"><img src="${(document.querySelector('img.lg')||{}).src||''}" alt=""><div><b>${esc((S.cfg&&S.cfg.shop)||"เหมียวเหมียว เรียวกัง")}</b><small>ระบบหลังบ้าน</small></div></div>`+
     A_NAV.map(([k,l,i],n)=>`<button data-at="${k}" class="${n?"":"on"}"><span class="ni">${ico(i)}</span><span>${l}</span><em class="bdg" hidden></em></button>`).join("")+`<button class="sb-out" id="a-out"><span class="ni">↩</span><span>ออกจากระบบ</span></button>`;
@@ -953,12 +964,12 @@ async function loadAdmin(){
   const pw=$("a-pw").value||A_PW,m=$("amsg");m.textContent="กำลังโหลด...";
   const j=await api({action:"admin_list",password:pw}).catch(()=>({ok:false}));
   if(!j.ok){m.textContent=j.error==="auth"?"รหัสผ่านไม่ถูกต้อง":"โหลดไม่สำเร็จ";return}
-  const firstTime=!A_PW;A_PW=pw;A_ROOMS=j.rooms||[];A_LIST=j.list||[];A_CLOSED=j.closed||[];A_PADJ=j.padj||[];m.textContent="";$("a-tabs").hidden=false;$("a-login").hidden=true;document.body.classList.add("in");
+  const firstTime=!A_PW;A_PW=pw;A_ROOMS=j.rooms||[];A_LIST=j.list||[];A_CLOSED=j.closed||[];A_PADJ=j.padj||[];A_LINEU=j.lineUsers||[];m.textContent="";$("a-tabs").hidden=false;$("a-login").hidden=true;document.body.classList.add("in");
   {const w=A_LIST.filter(b=>b.status==="รอตรวจสลิป").length,bd=document.querySelector('#a-tabs [data-at=list] .bdg');if(bd){bd.hidden=!w;bd.textContent=w}}
   await load();renderAdminList();if(!$("an-name")||!$("an-name").value.trim())renderAdminNew();renderAdminRooms();renderAdminCal();renderAdminDash();renderAdminPts();renderAdminPromo();
-  if(firstTime)adminTab("list")
+  if(firstTime){adminTab("list");api({action:"admin_line_sync",password:A_PW}).then(r=>{if(r&&r.ok){A_LINEU=r.users||A_LINEU;if($("an-lines"))fillLineList()}}).catch(()=>{})}
 }
-let A_PADJ=[],A_ROOMS=[],A_LIST=[],A_CLOSED=[],A_CAL={room:"",ym:"",sel:""},A_OPEN="";
+let A_LINEU=[],A_PADJ=[],A_ROOMS=[],A_LIST=[],A_CLOSED=[],A_CAL={room:"",ym:"",sel:""},A_OPEN="";
 const TH_M=["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
 const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const thDate=s=>{const[y,m,d]=s.split("-").map(Number);return d+" "+TH_M[m-1]+" "+(y+543)};
@@ -1055,6 +1066,8 @@ function renderAdminDash(){
 
 // ----- เพิ่มการจองแทนลูกค้า (โทรมา / walk-in) -----
 function dayList(a,b){const r=[];if(!a||!b||b<=a)return r;let[y,m,d]=a.split("-").map(Number);for(let i=0;i<400;i++){const s=ymd(new Date(y,m-1,d+i));if(s>=b)break;r.push(s)}return r}
+function DS(id,val){
+  return `<div class="dsw" data-ds="${id}" style="position:relative"><input type="text" data-p="t" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="วว/ดด/ปปปป" style="padding-right:44px"><svg viewBox="0 0 24 24" width="20" height="20" style="position:absolute;right:13px;top:50%;margin-top:-10px;pointer-events:none" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><input type="date" data-p="p" tabindex="-1" aria-label="เลือกจากปฏิทิน" style="position:absolute;right:0;top:0;width:44px;height:100%;opacity:0;cursor:pointer;padding:0;border:0"></div><input type="hidden" id="${id}" value="${esc(val||"")}">`}
 function renderAdminNew(pre,msg){
   pre=pre||{};const box=$("a-new"),rs=A_ROOMS;
   if(!rs.length){box.innerHTML="<div class='pn c12'><p class='note'>ยังไม่มีห้อง เพิ่มได้ที่แท็บ จัดการห้อง</p></div>";return}
@@ -1062,36 +1075,57 @@ function renderAdminNew(pre,msg){
   box.innerHTML=`<div class="pn c8"><b class="h2">เพิ่มการจอง (ลูกค้าโทรมา / มาที่ร้าน)</b><p class="note">กรอกข้อมูลแทนลูกค้า ระบบจะเช็กห้องว่าง คิดราคา และบันทึกเหมือนการจองปกติ ถ้าลูกค้าเคยจองผ่าน LINE ด้วยเบอร์เดียวกัน จะส่งการ์ดยืนยันไปทาง LINE ให้ด้วย</p>
     ${msg?`<p class="msg good">${esc(msg)}</p>`:""}
     <div class="g2"><label>ชื่อลูกค้า *<input id="an-name" maxlength="80" value="${v("name")}"></label><label>เบอร์โทร<input id="an-phone" inputmode="tel" maxlength="20" value="${v("phone")}"></label></div>
+    <label>ชื่อไลน์ลูกค้า (ถ้ามี ระบบจะส่งการ์ดจองเข้าไลน์ให้เหมือนลูกค้าจองเอง)<input id="an-line" list="an-lines" maxlength="80" autocomplete="off" placeholder="พิมพ์ชื่อไลน์ แล้วเลือกจากรายชื่อ"><datalist id="an-lines"></datalist><span class="note" id="an-linen"></span></label>
     <div class="g2"><label>ชื่อน้องแมว<input id="an-cat" maxlength="80" placeholder="เช่น มะลิ, ชาม" value="${v("cat")}"></label><label>จำนวนแมว<select id="an-nc"></select></label></div>
     <label>ห้อง<select id="an-room">${rs.map(r=>`<option value="${esc(r.id)}" ${r.id===rid?"selected":""}>${esc(r.name)} — ${esc(r.price)} บาท/คืน${r.active?"":" (ปิดรับ)"}</option>`).join("")}</select></label>
-    <div class="g2"><label>เช็คอิน<input type="date" id="an-in" value="${v("checkin")}"></label><label>เช็คเอาท์<input type="date" id="an-out" value="${v("checkout")}"></label></div>
+    <div class="g2 dg"><label>เช็คอิน${DS("an-in",pre.checkin)}<b class="note" id="an-in-t" style="color:#2b3a67"></b></label><label>เช็คเอาท์${DS("an-out",pre.checkout)}<b class="note" id="an-out-t" style="color:#2b3a67"></b></label></div>
     <div class="g2"><label>ช่องทางที่ลูกค้าติดต่อ<select id="an-via"><option>โทรศัพท์</option><option>Walk-in</option><option>LINE แชท</option><option>อื่นๆ</option></select></label>
     <label>สถานะ<select id="an-st"><option value="ยืนยันแล้ว">ยืนยันแล้ว (ลูกค้าชำระแล้ว)</option><option value="รอชำระ">รอชำระ (รอลูกค้าโอน)</option></select></label></div>
     <div class="g2"><label>รูปแบบชำระ<select id="an-opt"><option value="deposit">มัดจำ ${dep}%</option><option value="full">เต็มจำนวน</option></select></label><label>ส่วนลด (บาท)<input id="an-disc" type="number" min="0" inputmode="numeric" placeholder="0"></label></div>
+    <div class="g2"><label>บริการกล้องดูน้องแมว<select id="an-cam"><option value="0">ไม่รับกล้อง</option><option value="1">รับกล้อง</option></select><span class="note" id="an-camn"></span></label>
+    <label>บริการรับ-ส่ง<select id="an-sh"><option value="none">ไม่ใช้บริการ</option><option value="pickup">ให้ไปรับที่บ้าน</option><option value="dropoff">ให้ไปส่งที่บ้าน</option><option value="both">รับ-ส่งทั้งไปและกลับ</option></select></label></div>
+    <label id="an-shfw" hidden>ค่าบริการรับส่ง (บาท)<input id="an-shf" type="number" min="0" inputmode="numeric" placeholder="กรอกตามระยะทาง"></label>
     <label>หมายเหตุ<input id="an-note" maxlength="300" placeholder="เช่น ฝากยา / ขอรับน้องช่วงเย็น"></label>
     <p class="msg" id="an-m"></p><div class="acts"><button class="cta sm" id="an-go">บันทึกการจอง</button><button class="cta sm line" id="an-clr">ล้างฟอร์ม</button></div></div>
   <div class="pn c4"><b class="h2">สรุปราคา</b><div id="an-sum"></div></div>`;
+  const camFree=()=>((S.cfg&&S.cfg.camFree)||[]).indexOf($("an-room").value)>=0,camFee=(S.cfg&&S.cfg.cameraFee)||0;
   const room=()=>rs.find(r=>r.id===$("an-room").value),extraPer=(S.cfg&&S.cfg.extraPer)||"night";
   const syncNc=()=>{const mx=Math.max(1,parseInt(room().maxCats,10)||1),cur=+$("an-nc").value||1;$("an-nc").innerHTML=Array.from({length:mx},(_,i)=>`<option value="${i+1}">${i+1} ตัว</option>`).join("");$("an-nc").value=Math.min(cur,mx)};
   const calc=()=>{const r=room(),ns=dayList($("an-in").value,$("an-out").value),n=ns.length,nc=+$("an-nc").value||1,inc=Math.max(1,parseInt(r.incCats,10)||1),gross=r.price*n,
-      extra=Math.max(0,nc-inc)*(+r.extraCat||0)*(extraPer==="stay"?1:n),disc=Math.max(0,Math.min(gross,Math.round(+$("an-disc").value||0))),total=gross-disc+extra,due=$("an-opt").value==="full"?total:Math.round(total*dep/100),
-      full=ns.filter(d=>{const u=calUse(r.id,d);return u.n+u.c>=u.count});return{r,ns,n,nc,gross,extra,disc,total,due,full}};
-  const sum=()=>{const c=calc();$("an-sum").innerHTML=c.n?`<div class="tr"><span>ห้องพัก ${c.n} คืน × ${money(c.r.price)}</span><span>฿${money(c.gross)}</span></div>${c.extra?`<div class="tr"><span>ค่าแมวเพิ่ม (${c.nc} ตัว)</span><span>฿${money(c.extra)}</span></div>`:""}${c.disc?`<div class="tr"><span>ส่วนลด</span><span>−฿${money(c.disc)}</span></div>`:""}
+      extra=Math.max(0,nc-inc)*(+r.extraCat||0)*(extraPer==="stay"?1:n),disc=Math.max(0,Math.min(gross,Math.round(+$("an-disc").value||0))),cam=$("an-cam").value==="1"?(camFree()?0:camFee):0,shf=$("an-sh").value==="none"?0:Math.max(0,Math.round(+$("an-shf").value||0)),total=gross-disc+extra+cam+shf,due=$("an-opt").value==="full"?total:Math.round(total*dep/100),
+      full=ns.filter(d=>{const u=calUse(r.id,d);return u.n+u.c>=u.count});return{r,ns,n,nc,gross,extra,disc,cam,shf,total,due,full}};
+  const pull=id=>{const w=document.querySelector(`[data-ds="${id}"]`),m=($(id).value||"").match(/^(\d{4})-(\d\d)-(\d\d)$/);if(!w||!m)return;const t=w.querySelector("[data-p=t]");if(document.activeElement!==t)t.value=m[3]+"/"+m[2]+"/"+m[1];w.querySelector("[data-p=p]").value=m[0]};
+  const sum=()=>{pull("an-in");pull("an-out");$("an-shfw").hidden=$("an-sh").value==="none";$("an-camn").textContent=camFree()?"ห้องนี้ได้กล้องฟรี":"ค่ากล้อง "+camFee+" บาท / การเข้าพัก";const c=calc();const fmt=x=>/^\d{4}-\d\d-\d\d$/.test(x)?"= "+thDate(x):"";$("an-in-t").textContent=fmt($("an-in").value);$("an-out-t").textContent=fmt($("an-out").value);const past=$("an-in").value&&$("an-in").value<ymd(new Date());$("an-sum").innerHTML=c.n?`<div class="tr"><span>ห้องพัก ${c.n} คืน × ${money(c.r.price)}</span><span>฿${money(c.gross)}</span></div>${c.extra?`<div class="tr"><span>ค่าแมวเพิ่ม (${c.nc} ตัว)</span><span>฿${money(c.extra)}</span></div>`:""}${$("an-cam").value==="1"?`<div class="tr"><span>บริการกล้อง${camFree()?" (ฟรี)":""}</span><span>฿${money(c.cam)}</span></div>`:""}${$("an-sh").value!=="none"?`<div class="tr"><span>รับ-ส่ง</span><span>${c.shf?"฿"+money(c.shf):"ยังไม่คิดราคา"}</span></div>`:""}${c.disc?`<div class="tr"><span>ส่วนลด</span><span>−฿${money(c.disc)}</span></div>`:""}
     <div class="tr"><span><b>ยอดรวม</b></span><span style="font-size:1.1rem">฿${money(c.total)}</span></div><div class="tr"><span>ต้องชำระ (${$("an-opt").value==="full"?"เต็มจำนวน":"มัดจำ"})</span><span>฿${money(c.due)}</span></div>
-    <p class="${c.full.length?"msg":"msg good"}" style="margin-top:10px">${c.full.length?`⚠️ ห้องเต็มหรือปิดรับ ${c.full.length} คืน (${c.full.slice(0,3).map(thDate).join(", ")}${c.full.length>3?"...":""}) บันทึกได้ แต่ต้องยืนยันจองเกิน`:"✅ ห้องว่างทุกคืน"}</p>`:`<p class="note">เลือกวันเข้าพักและวันออกเพื่อดูราคา</p>`};
+    ${past&&c.n?`<p class="msg" style="margin-top:10px">⚠️ วันเช็คอิน ${thDate($("an-in").value)} เป็นวันที่ผ่านมาแล้ว ตรวจเดือน/วันให้ถูก (ช่องวันที่ในเครื่องนี้เรียงเป็น เดือน/วัน/ปี)</p>`:""}${c.n>30?`<p class="msg" style="margin-top:10px">⚠️ ${c.n} คืน นานผิดปกติ ตรวจวันเช็คอิน/เช็คเอาท์อีกครั้ง (${thDate($("an-in").value)} → ${thDate($("an-out").value)})</p>`:""}<p class="${c.full.length?"msg":"msg good"}" style="margin-top:10px">${c.full.length?`⚠️ ห้องเต็มหรือปิดรับ ${c.full.length} คืน (${c.full.slice(0,3).map(thDate).join(", ")}${c.full.length>3?"...":""}) บันทึกได้ แต่ต้องยืนยันจองเกิน`:"✅ ห้องว่างทุกคืน"}</p>`:`<p class="note">เลือกวันเข้าพักและวันออกเพื่อดูราคา</p>`};
+  const lineHit=()=>{const v=$("an-line").value.trim().toLowerCase();return v?A_LINEU.filter(u=>(u.name||"").toLowerCase()===v).sort((a,b)=>(a.seen<b.seen?1:-1))[0]:null};
+  window.fillLineList=()=>{$("an-lines").innerHTML=A_LINEU.map(u=>`<option value="${esc(u.name)}"></option>`).join("");lineSt()};
+  const lineSt=()=>{const n=$("an-linen"),v=$("an-line").value.trim();n.style.color="";n.textContent=!v?(A_LINEU.length?"เว้นว่างได้ ระบบจะลองหาจากเบอร์โทรที่เคยจอง":"ยังไม่มีรายชื่อไลน์ (ลูกค้าต้องเคยเปิดระบบจองผ่านไลน์)"):lineHit()?"✅ พบชื่อนี้ในระบบ จะส่งการ์ดเข้าไลน์เมื่อบันทึก":"⚠️ ไม่พบชื่อนี้ (ลูกค้าต้องเคยเปิดระบบจองผ่านไลน์ก่อน) จะบันทึกการจองได้แต่ไม่ส่งไลน์"};
+  $("an-line").oninput=lineSt;fillLineList();
   syncNc();sum();
-  ["an-room"].forEach(i=>$(i).onchange=()=>{syncNc();sum()});["an-in","an-out","an-nc","an-opt"].forEach(i=>$(i).onchange=sum);$("an-disc").oninput=sum;
-  $("an-in").onchange=()=>{if($("an-in").value&&(!$("an-out").value||$("an-out").value<=$("an-in").value)){const[y,m,d]=$("an-in").value.split("-").map(Number);$("an-out").value=ymd(new Date(y,m-1,d+1))}sum()};
+  ["an-room"].forEach(i=>$(i).onchange=()=>{syncNc();sum()});["an-cam","an-sh"].forEach(i=>$(i).onchange=sum);$("an-shf").oninput=sum;["an-in","an-out","an-nc","an-opt"].forEach(i=>{const f=()=>sum();$(i).onchange=f;$(i).oninput=f;$(i).onblur=f});$("an-disc").oninput=sum;
+  const fixOut=()=>{const iv=$("an-in").value;if(iv&&/^\d{4}-/.test(iv)&&+iv.slice(0,4)>=2020&&(!$("an-out").value||$("an-out").value<=iv)){const[y,m,d]=iv.split("-").map(Number);$("an-out").value=ymd(new Date(y,m-1,d+1))}sum()};
+  $("an-in").onchange=fixOut;$("an-in").onblur=fixOut;$("an-in").oninput=sum;
+  document.querySelectorAll("[data-ds]").forEach(w=>{const id=w.dataset.ds,t=w.querySelector("[data-p=t]"),pk=w.querySelector("[data-p=p]"),done=()=>id==="an-in"?fixOut():sum();
+    pull(id);
+    t.oninput=()=>{const dg=t.value.replace(/\D/g,"").slice(0,8);let x=dg.slice(0,2);if(dg.length>2)x+="/"+dg.slice(2,4);if(dg.length>4)x+="/"+dg.slice(4);t.value=x;
+      let ok="";if(dg.length===8){const d=+dg.slice(0,2),m=+dg.slice(2,4);let y=+dg.slice(4);if(y>2400)y-=543;const dt=new Date(y,m-1,d);if(y>=2000&&dt.getFullYear()===y&&dt.getMonth()===m-1&&dt.getDate()===d)ok=y+"-"+String(m).padStart(2,"0")+"-"+String(d).padStart(2,"0")}
+      $(id).value=ok;t.style.borderColor=dg.length===8&&!ok?"#c0392b":"";if(ok||dg.length<8)done()};
+    t.onblur=()=>{pull(id)};
+    pk.onclick=()=>{try{pk.showPicker()}catch(e){}};
+    pk.onchange=()=>{$(id).value=pk.value;pull(id);done()}});
+  
   $("an-clr").onclick=()=>renderAdminNew();
   $("an-go").onclick=async()=>{const m=$("an-m");m.className="msg";const c=calc();
     if(!$("an-name").value.trim()){m.textContent="ใส่ชื่อลูกค้าก่อน";return}if(!c.n){m.textContent="เลือกวันเช็คอินและเช็คเอาท์ให้ถูกต้อง";return}
     const o={action:"admin_create",password:A_PW,name:$("an-name").value,phone:$("an-phone").value,cat:$("an-cat").value,ncats:$("an-nc").value,room:$("an-room").value,checkin:$("an-in").value,checkout:$("an-out").value,
-      via:$("an-via").value,status:$("an-st").value,option:$("an-opt").value,discount:$("an-disc").value,note:$("an-note").value};
+      via:$("an-via").value,status:$("an-st").value,option:$("an-opt").value,discount:$("an-disc").value,lineName:$("an-line").value,lineUserId:(lineHit()||{}).userId||"",camera:$("an-cam").value,shuttle:$("an-sh").value,shuttleFee:$("an-shf").value,note:$("an-note").value};
+    if(c.n>30&&!confirm("เข้าพัก "+c.n+" คืน นานผิดปกติ ยืนยันวันที่ถูกต้องใช่ไหม?"))return;
     if(c.full.length&&!confirm("ห้องเต็มหรือปิดรับ "+c.full.length+" คืน ต้องการจองเกินจำนวนห้องหรือไม่?"))return;
     if(c.full.length)o.force=true;
     $("an-go").disabled=true;m.className="msg good";m.textContent="กำลังบันทึก...";
     const j=await api(o).catch(()=>({ok:false}));
-    if(j.ok){await loadAdmin();renderAdminNew(null,"บันทึกแล้ว ✅ รหัสจอง "+j.id+" ยอดรวม ฿"+money(j.total)+(j.line?" · ส่งการ์ดทาง LINE แล้ว":""))}
+    if(j.ok){await loadAdmin();renderAdminNew(null,"บันทึกแล้ว ✅ รหัสจอง "+j.id+" ยอดรวม ฿"+money(j.total)+(j.line?" · ส่งการ์ดทาง LINE แล้ว":(j.lineMissing?" · ไม่พบชื่อไลน์นี้ จึงยังไม่ได้ส่งการ์ด":"")))}
     else{m.className="msg";m.textContent=j.error==="full"?"ห้องเต็ม กรุณาลองอีกครั้ง":(j.error||"บันทึกไม่สำเร็จ");$("an-go").disabled=false}};
 }
 
@@ -1274,12 +1308,15 @@ function renderAdminPromo(){
 
 // ===== เริ่มต้น =====
 async function load(){const r=await fetch(API_URL+"?t="+Date.now(),{cache:"no-store"});S.cfg=await r.json();if(S.cur==="book")renderBook();if(S.cur==="rooms")renderRoomList()}
+function isAdminUrl(){return /^#\/?admin\/?$/i.test(location.hash)||!!param("admin")}
+window.addEventListener("hashchange",()=>{if(isAdminUrl())location.reload()});
+window.addEventListener("pageshow",e=>{if(e.persisted&&isAdminUrl()&&!document.body.classList.contains("adm"))location.reload()});
 async function init(){
   applyLang();
-  if(location.hash==="#admin"){try{await load()}catch(e){}initAdmin();return}
+  if(isAdminUrl()){initAdmin();load().catch(()=>{});return}
   try{await load()}catch(e){$("h-hi").textContent=t("e_load2");show("home");return}
   try{if(S.cfg.liffId&&window.liff){await liff.init({liffId:S.cfg.liffId});if(!liff.isLoggedIn()){liff.login();return}
-    const pf=await liff.getProfile();S.uid=pf.userId;S.name=pf.displayName||"";setAvatar(pf.pictureUrl)}}catch(e){}
+    const pf=await liff.getProfile();S.uid=pf.userId;S.name=pf.displayName||"";if(S.name)api({action:"line_seen",userId:S.uid,name:S.name}).catch(()=>{});setAvatar(pf.pictureUrl)}}catch(e){}
   const pk=param("pickup");if(pk){initPick(pk);return}
   await Promise.all([loadProfile(),fetchMine()]);
   renderHome();
