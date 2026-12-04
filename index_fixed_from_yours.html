@@ -1315,7 +1315,7 @@ async function init(){
   applyLang();
   if(isAdminUrl()){initAdmin();load().catch(()=>{});return}
   try{await load()}catch(e){$("h-hi").textContent=t("e_load2");show("home");return}
-  try{if(S.cfg.liffId&&window.liff){await liff.init({liffId:S.cfg.liffId});if(!liff.isLoggedIn()){liff.login();return}
+  try{if(S.cfg.liffId&&window.liff){await liff.init({liffId:S.cfg.liffId});if(!liff.isLoggedIn()){if(liff.isInClient()){liff.login();return}throw 0}
     const pf=await liff.getProfile();S.uid=pf.userId;S.name=pf.displayName||"";if(S.name)api({action:"line_seen",userId:S.uid,name:S.name}).catch(()=>{});setAvatar(pf.pictureUrl)}}catch(e){}
   const pk=param("pickup");if(pk){initPick(pk);return}
   await Promise.all([loadProfile(),fetchMine()]);
