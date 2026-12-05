@@ -427,6 +427,23 @@ input,textarea,select{width:100%;padding:11px;border-radius:14px;border:1px soli
 </div>
 
 <!-- ===== โปรโมชั่น ===== -->
+<div id="v-camguide" hidden>
+  <style>
+    #v-camguide .cgimg{display:block;width:100%;height:auto;border-radius:16px;margin:12px 0;box-shadow:0 4px 14px rgba(40,50,90,.18);cursor:zoom-in;background:#e9e4da;min-height:120px}
+    #cg-lb{position:fixed;inset:0;z-index:9999;background:#000;display:none;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom}
+    #cg-lb.on{display:block}
+    #cg-lb img{display:block;width:100%;height:auto;min-height:100%;object-fit:contain}
+    #cg-x{position:fixed;top:max(12px,env(safe-area-inset-top));right:14px;z-index:10000;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:24px;line-height:42px;text-align:center;display:none;color:#2d4373}
+    #cg-lb.on+#cg-x{display:block}
+  </style>
+  <h2 style="margin:6px 0 2px">📷 ขั้นตอนติดตั้งกล้อง</h2>
+  <p class="note" style="margin:0 0 6px">แตะที่รูปเพื่อดูเต็มจอ และบีบนิ้วเพื่อซูมได้</p>
+  <img class="cgimg" src="cam-guide-1.jpg" alt="ขั้นตอนติดตั้งกล้อง 1" loading="lazy">
+  <img class="cgimg" src="cam-guide-2.jpg" alt="ขั้นตอนติดตั้งกล้อง 2" loading="lazy">
+  <p class="note" id="cg-err" hidden style="color:var(--err)">โหลดรูปไม่สำเร็จ กรุณาลองใหม่อีกครั้ง หรือสอบถามร้านทางแชท</p>
+  <div class="acts" style="margin-top:10px"><button class="cta no" id="cg-ask">💬 ส่งรหัสบัญชีให้ร้าน</button></div>
+  <div id="cg-lb"><img alt=""></div><button id="cg-x" aria-label="ปิด">×</button>
+</div>
 <div id="v-promo" hidden>
   <div class="ftabs" id="p-tabs"></div>
   <div id="pr-list"></div>
@@ -618,7 +635,7 @@ let S={cfg:null,view:new Date(first),a:null,b:null,room:null,opt:"deposit",uid:"
 let P={name:"",phone:"",phone2:"",cats:[]},MINE=null;
 
 async function api(o){const r=await fetch(API_URL,{method:"POST",body:JSON.stringify(o)});return r.json()}
-const VIEWS=["home","services","shuttle","rules","rooms","book","mine","promo","points","profile","prep","pay","done","pick","admin"],NAVV=["home","services","shuttle","rules","rooms","book","mine","promo","points","profile","prep"];
+const VIEWS=["home","services","shuttle","rules","rooms","book","mine","promo","camguide","points","profile","prep","pay","done","pick","admin"],NAVV=["home","services","shuttle","rules","rooms","book","mine","promo","points","profile","prep"];
 const NAVMAP={rooms:"services",book:"services",shuttle:"services",rules:"services",prep:"home",profile:"home"};
 function nudgeNav(){const n=$("bnav");if(!n||n.hidden)return;n.style.display="none";void n.offsetHeight;n.style.display=""}
 ["resize","orientationchange","pageshow","focus"].forEach(e=>window.addEventListener(e,()=>setTimeout(nudgeNav,60)));
@@ -1048,7 +1065,14 @@ function drawList(){
     <span class="note">${esc(b.id)} · ${esc(b.phone)} · แมว: ${esc(b.cat)}<br>${esc(names[b.room]||b.room)} · ${esc(b.checkin)} → ${esc(b.checkout)} (${esc(b.nights)} คืน)<br>รวม ${esc(b.total)} บาท · ต้องชำระ ${esc(b.due)} บาท (${b.option==="full"?"เต็มจำนวน":"มัดจำ"})${b.pickup?"<br>รับแมว "+esc(b.pickup)+" น.":""}${b.note?"<br>หมายเหตุ: "+esc(b.note):""}</span>
     ${b.info?`<div class="note" style="margin-top:4px">${b.info.phone2?`เบอร์สำรอง: ${esc(b.info.phone2)}<br>`:""}${(b.info.cats||[]).map(c=>`🐱 <b>${esc(c.name)}</b>${c.gender?(c.gender==="m"?" ♂":" ♀"):""}${c.age?" · "+esc(c.age):""}${c.breed?"<br>"+esc(c.breed):""}${c.neutered?" · "+(c.neutered==="y"?"ทำหมันแล้ว":"ยังไม่ทำหมัน"):""}${c.food?"<br>อาหาร: "+esc(c.food):""}${c.temper?"<br>นิสัย: "+esc(c.temper):""}${c.care?`<br><b style="color:#b54708">⚠️ ดูแลพิเศษ: ${esc(c.care)}</b>`:""}${c.vacc?`<br><a href="${esc(c.vacc)}" target="_blank" rel="noopener">📖 สมุดวัคซีน</a>`:""}`).join("<br>")}</div>`:""}
     ${b.slip?`<br><a href="${esc(b.slip)}" target="_blank" rel="noopener">เปิดสลิป</a>`:""}
-    <div class="acts">${b.status!=="ยืนยันแล้ว"&&b.status!=="ยกเลิก"?`<button class="cta sm" data-id="${esc(b.id)}" data-s="ยืนยันแล้ว">ยืนยันชำระ</button>`:""}${b.status!=="ยกเลิก"?`<button class="cta sm no" data-id="${esc(b.id)}" data-s="ยกเลิก">ยกเลิก</button>`:""}${b.userId?"":`<button class="cta sm no" data-lk="${esc(b.id)}">🔗 ผูกไลน์</button>`}</div><div class="lkbox" id="lk-${esc(b.id)}" hidden style="margin-top:8px"></div></div>`).join(""):`<p class='note'>${A_LIST.length?"ไม่พบรายการที่ตรงกับตัวกรอง":"ยังไม่มีรายการจอง"}</p>`;
+    <div class="acts">${b.status!=="ยืนยันแล้ว"&&b.status!=="ยกเลิก"?`<button class="cta sm" data-id="${esc(b.id)}" data-s="ยืนยันแล้ว">ยืนยันชำระ</button>`:""}${b.status!=="ยกเลิก"?`<button class="cta sm no" data-id="${esc(b.id)}" data-s="ยกเลิก">ยกเลิก</button>`:""}${b.userId?"":`<button class="cta sm no" data-lk="${esc(b.id)}">🔗 ผูกไลน์</button>`}${b.userId&&b.status==="ยืนยันแล้ว"?`<button class="cta sm no" data-sc="${esc(b.id)}">📨 ส่งการ์ดไลน์</button>`:""}</div><div class="lkbox" id="lk-${esc(b.id)}" hidden style="margin-top:8px"></div><div class="lkbox" id="sc-${esc(b.id)}" hidden style="margin-top:8px"></div></div>`).join(""):`<p class='note'>${A_LIST.length?"ไม่พบรายการที่ตรงกับตัวกรอง":"ยังไม่มีรายการจอง"}</p>`;
+  res.querySelectorAll("button[data-sc]").forEach(btn=>btn.onclick=()=>{
+    const id=btn.dataset.sc,box=$("sc-"+id);if(!box.hidden){box.hidden=true;return}
+    box.hidden=false;box.innerHTML=`<label>เลือกการ์ดที่จะส่งเข้าไลน์ลูกค้า<select><option value="pickup">🕒 เลือกเวลามารับน้อง</option><option value="remind">🏠 เตรียมตัวก่อนเข้าพัก</option><option value="ok">✅ ยืนยันการจอง</option><option value="cam">📷 วิธีเชื่อมกล้อง</option></select></label>
+      <div class="acts" style="margin-top:8px"><button class="cta sm sc-go">ส่งเลย</button></div><p class="note sc-m" style="margin:6px 0 0"></p>`;
+    box.querySelector(".sc-go").onclick=async()=>{const m=box.querySelector(".sc-m"),g=box.querySelector(".sc-go");g.disabled=true;m.textContent="กำลังส่ง...";
+      const r=await api({action:"admin_send_card",password:A_PW,id,kind:box.querySelector("select").value}).catch(()=>({ok:false,error:"เชื่อมต่อไม่ได้"}));
+      m.style.color=r.ok?"":"var(--err)";m.textContent=r.ok?"ส่งการ์ดเข้าไลน์ลูกค้าแล้ว ✅":(r.error||"ส่งไม่สำเร็จ");g.disabled=false}});
   res.querySelectorAll("button[data-lk]").forEach(btn=>btn.onclick=()=>{
     const id=btn.dataset.lk,box=$("lk-"+id),b=A_LIST.find(x=>x.id===id)||{},fut=(b.checkout||"")>=ymd(new Date());
     if(!box.hidden){box.hidden=true;return}
@@ -1367,10 +1391,12 @@ async function init(){
   const pk=param("pickup"),wantMine=param("mine")||location.hash==="#mine";
   const pm=param("promo")||(location.hash.startsWith("#promo")?(location.hash==="#promo-only"?"only":location.hash==="#promo-view"?"view":"1"):"");
   const toRooms=location.hash==="#book"||param("book");
+  const cg=!!param("camguide")||location.hash==="#camguide";
   const bg=ldLiff();
   // ลิงก์ที่ไม่ต้องรู้ว่าลูกค้าเป็นใคร: ไปหน้านั้นทันที ไม่ต้องรอไลน์/โปรไฟล์
-  if(!pk&&!wantMine&&(pm||toRooms)){
-    if(pm){if(pm==="view"){S.pview=true;$("v-promo").classList.add("vo")}if(pm==="only"){S.only=true;$("p-book").onclick=()=>{S.only=false;go("rooms")}}go("promo")}
+  if(!pk&&!wantMine&&(pm||toRooms||cg)){
+    if(cg){show("camguide")}
+    else if(pm){if(pm==="view"){S.pview=true;$("v-promo").classList.add("vo")}if(pm==="only"){S.only=true;$("p-book").onclick=()=>{S.only=false;go("rooms")}}go("promo")}
     else{renderRoomList();show("rooms")}
     endBoot();bg.then(async()=>{await Promise.all([loadProfile(),fetchMine()]);renderHome()}).catch(()=>{});return}
   if(await bg){return}
@@ -1380,6 +1406,10 @@ async function init(){
   if(wantMine){await openMine();endBoot();return}
   show("home");endBoot();
 }
+(function(){const lb=$("cg-lb"),im=lb.querySelector("img"),x=$("cg-x");
+  document.querySelectorAll("#v-camguide .cgimg").forEach(i=>{i.onclick=()=>{im.src=i.src;lb.classList.add("on");lb.scrollTop=0;document.body.style.overflow="hidden"};i.onerror=()=>{$("cg-err").hidden=false}});
+  const close=()=>{lb.classList.remove("on");document.body.style.overflow=""};x.onclick=close;lb.onclick=e=>{if(e.target===lb)close()};
+  $("cg-ask").onclick=()=>{const u="https://line.me/R/oaMessage/@774apjem/?"+encodeURIComponent("ส่งรหัสบัญชี Mi เพื่อแชร์กล้อง\nรหัสบัญชี: ");try{if(window.liff&&liff.isInClient&&liff.isInClient()){liff.openWindow({url:u,external:false});return}}catch(e){}location.href=u}})();
 init();
 </script>
 </body>
