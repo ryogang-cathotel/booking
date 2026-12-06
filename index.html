@@ -1065,7 +1065,7 @@ function drawList(){
     <span class="note">${esc(b.id)} · ${esc(b.phone)} · แมว: ${esc(b.cat)}<br>${esc(names[b.room]||b.room)} · ${esc(b.checkin)} → ${esc(b.checkout)} (${esc(b.nights)} คืน)<br>รวม ${esc(b.total)} บาท · ต้องชำระ ${esc(b.due)} บาท (${b.option==="full"?"เต็มจำนวน":"มัดจำ"})${b.pickup?"<br>รับแมว "+esc(b.pickup)+" น.":""}${b.note?"<br>หมายเหตุ: "+esc(b.note):""}</span>
     ${b.info?`<div class="note" style="margin-top:4px">${b.info.phone2?`เบอร์สำรอง: ${esc(b.info.phone2)}<br>`:""}${(b.info.cats||[]).map(c=>`🐱 <b>${esc(c.name)}</b>${c.gender?(c.gender==="m"?" ♂":" ♀"):""}${c.age?" · "+esc(c.age):""}${c.breed?"<br>"+esc(c.breed):""}${c.neutered?" · "+(c.neutered==="y"?"ทำหมันแล้ว":"ยังไม่ทำหมัน"):""}${c.food?"<br>อาหาร: "+esc(c.food):""}${c.temper?"<br>นิสัย: "+esc(c.temper):""}${c.care?`<br><b style="color:#b54708">⚠️ ดูแลพิเศษ: ${esc(c.care)}</b>`:""}${c.vacc?`<br><a href="${esc(c.vacc)}" target="_blank" rel="noopener">📖 สมุดวัคซีน</a>`:""}`).join("<br>")}</div>`:""}
     ${b.slip?`<br><a href="${esc(b.slip)}" target="_blank" rel="noopener">เปิดสลิป</a>`:""}
-    <div class="acts">${b.status!=="ยืนยันแล้ว"&&b.status!=="ยกเลิก"?`<button class="cta sm" data-id="${esc(b.id)}" data-s="ยืนยันแล้ว">ยืนยันชำระ</button>`:""}${b.status!=="ยกเลิก"?`<button class="cta sm no" data-id="${esc(b.id)}" data-s="ยกเลิก">ยกเลิก</button>`:""}${b.userId?"":`<button class="cta sm no" data-lk="${esc(b.id)}">🔗 ผูกไลน์</button>`}${b.userId&&b.status==="ยืนยันแล้ว"?`<button class="cta sm no" data-sc="${esc(b.id)}">📨 ส่งการ์ดไลน์</button>`:""}</div><div class="lkbox" id="lk-${esc(b.id)}" hidden style="margin-top:8px"></div><div class="lkbox" id="sc-${esc(b.id)}" hidden style="margin-top:8px"></div></div>`).join(""):`<p class='note'>${A_LIST.length?"ไม่พบรายการที่ตรงกับตัวกรอง":"ยังไม่มีรายการจอง"}</p>`;
+    <div class="acts">${b.status!=="ยืนยันแล้ว"&&b.status!=="ยกเลิก"?`<button class="cta sm" data-id="${esc(b.id)}" data-s="ยืนยันแล้ว">ยืนยันชำระ</button>`:""}${b.status!=="ยกเลิก"?`<button class="cta sm no" data-id="${esc(b.id)}" data-s="ยกเลิก">ยกเลิก</button>`:""}<button class="cta sm no" data-ed="${esc(b.id)}">✏️ แก้ไข</button>${b.userId?"":`<button class="cta sm no" data-lk="${esc(b.id)}">🔗 ผูกไลน์</button>`}${b.userId&&b.status==="ยืนยันแล้ว"?`<button class="cta sm no" data-sc="${esc(b.id)}">📨 ส่งการ์ดไลน์</button>`:""}</div><div class="lkbox" id="lk-${esc(b.id)}" hidden style="margin-top:8px"></div><div class="lkbox" id="sc-${esc(b.id)}" hidden style="margin-top:8px"></div><div class="lkbox" id="ed-${esc(b.id)}" hidden style="margin-top:8px"></div></div>`).join(""):`<p class='note'>${A_LIST.length?"ไม่พบรายการที่ตรงกับตัวกรอง":"ยังไม่มีรายการจอง"}</p>`;
   res.querySelectorAll("button[data-sc]").forEach(btn=>btn.onclick=()=>{
     const id=btn.dataset.sc,box=$("sc-"+id);if(!box.hidden){box.hidden=true;return}
     box.hidden=false;box.innerHTML=`<label>เลือกการ์ดที่จะส่งเข้าไลน์ลูกค้า<select><option value="pickup">🕒 เลือกเวลามารับน้อง</option><option value="remind">🏠 เตรียมตัวก่อนเข้าพัก</option><option value="ok">✅ ยืนยันการจอง</option><option value="cam">📷 วิธีเชื่อมกล้อง</option></select></label>
@@ -1073,6 +1073,29 @@ function drawList(){
     box.querySelector(".sc-go").onclick=async()=>{const m=box.querySelector(".sc-m"),g=box.querySelector(".sc-go");g.disabled=true;m.textContent="กำลังส่ง...";
       const r=await api({action:"admin_send_card",password:A_PW,id,kind:box.querySelector("select").value}).catch(()=>({ok:false,error:"เชื่อมต่อไม่ได้"}));
       m.style.color=r.ok?"":"var(--err)";m.textContent=r.ok?"ส่งการ์ดเข้าไลน์ลูกค้าแล้ว ✅":(r.error||"ส่งไม่สำเร็จ");g.disabled=false}});
+  res.querySelectorAll("button[data-ed]").forEach(btn=>btn.onclick=()=>{
+    const id=btn.dataset.ed,box=$("ed-"+id),b=A_LIST.find(x=>x.id===id)||{};if(!box.hidden){box.hidden=true;return}
+    const dm=s=>{const m=String(s||"").match(/^(\d{4})-(\d\d)-(\d\d)$/);return m?m[3]+"/"+m[2]+"/"+m[1]:""},
+      pd=s=>{const g=String(s||"").replace(/\D/g,"");if(g.length!==8)return "";const d=+g.slice(0,2),m=+g.slice(2,4);let y=+g.slice(4);if(y>2400)y-=543;const t=new Date(y,m-1,d);return y>=2000&&t.getFullYear()===y&&t.getMonth()===m-1&&t.getDate()===d?y+"-"+String(m).padStart(2,"0")+"-"+String(d).padStart(2,"0"):""},
+      mask=el=>el.oninput=()=>{const dg=el.value.replace(/\D/g,"").slice(0,8);let x=dg.slice(0,2);if(dg.length>2)x+="/"+dg.slice(2,4);if(dg.length>4)x+="/"+dg.slice(4);el.value=x};
+    const v=x=>esc(String(x==null?"":x));
+    box.hidden=false;box.innerHTML=`<p class="note" style="margin:0 0 8px"><b>✏️ แก้ไขการจอง</b> · บันทึกแล้ว <u>ไม่ส่งข้อความหาลูกค้า</u></p>
+      <div class="g2"><label>ชื่อลูกค้า<input class="ed-name" maxlength="80" value="${v(b.name)}"></label><label>เบอร์โทร<input class="ed-phone" inputmode="tel" maxlength="30" value="${v(b.phone)}"></label></div>
+      <label>ชื่อแมว<input class="ed-cat" maxlength="120" value="${v(b.cat)}"></label>
+      <label>ห้อง<select class="ed-room">${A_ROOMS.map(r=>`<option value="${esc(r.id)}"${r.id===b.room?" selected":""}>${esc(r.name)}</option>`).join("")}</select></label>
+      <div class="g2"><label>เช็คอิน (วว/ดด/ปปปป)<input class="ed-in" inputmode="numeric" maxlength="10" placeholder="วว/ดด/ปปปป" value="${dm(b.checkin)}"></label><label>รับกลับ (วว/ดด/ปปปป)<input class="ed-out" inputmode="numeric" maxlength="10" placeholder="วว/ดด/ปปปป" value="${dm(b.checkout)}"></label></div>
+      <div class="g2"><label>ยอดรวม (บาท)<input class="ed-total" inputmode="numeric" value="${v(b.total)}"></label><label>ยอดที่ชำระ/ต้องชำระ (บาท)<input class="ed-due" inputmode="numeric" value="${v(b.due)}"></label></div>
+      <label>สถานะ (เปลี่ยนที่นี่ ไม่แจ้งลูกค้า)<select class="ed-st">${STS.map(x=>`<option value="${esc(x)}"${x===b.status?" selected":""}>${esc(x)}</option>`).join("")}</select></label>
+      <label>หมายเหตุ<textarea class="ed-note" rows="3" maxlength="600">${v(b.note)}</textarea></label>
+      <p class="note">คืนที่พักและราคาไม่ถูกคำนวณใหม่ให้ ตรวจยอดรวมเองเมื่อเปลี่ยนวันหรือห้อง</p>
+      <div class="acts" style="margin-top:8px"><button class="cta sm ed-go">บันทึก (ไม่แจ้งลูกค้า)</button><button class="cta sm no ed-x">ปิด</button></div><p class="note ed-m" style="margin:6px 0 0"></p>`;
+    mask(box.querySelector(".ed-in"));mask(box.querySelector(".ed-out"));box.querySelector(".ed-x").onclick=()=>{box.hidden=true};
+    box.querySelector(".ed-go").onclick=async()=>{const q=c=>box.querySelector(c),m=q(".ed-m"),ci=pd(q(".ed-in").value),co=pd(q(".ed-out").value);
+      if(!ci||!co){m.style.color="var(--err)";m.textContent="วันที่ไม่ถูกต้อง พิมพ์เป็น วว/ดด/ปปปป";return}
+      if(co<=ci){m.style.color="var(--err)";m.textContent="วันรับกลับต้องหลังวันเข้าพัก";return}
+      const g=q(".ed-go");g.disabled=true;m.style.color="";m.textContent="กำลังบันทึก...";
+      const r=await api({action:"admin_edit",password:A_PW,id,name:q(".ed-name").value,phone:q(".ed-phone").value,cat:q(".ed-cat").value,room:q(".ed-room").value,checkin:ci,checkout:co,total:q(".ed-total").value,due:q(".ed-due").value,status:q(".ed-st").value,note:q(".ed-note").value}).catch(()=>({ok:false,error:"เชื่อมต่อไม่ได้"}));
+      if(r.ok){m.textContent="บันทึกแล้ว ✅ (ไม่ได้แจ้งลูกค้า)";setTimeout(loadAdmin,700)}else{m.style.color="var(--err)";m.textContent=r.error||"บันทึกไม่สำเร็จ";g.disabled=false}}});
   res.querySelectorAll("button[data-lk]").forEach(btn=>btn.onclick=()=>{
     const id=btn.dataset.lk,box=$("lk-"+id),b=A_LIST.find(x=>x.id===id)||{},fut=(b.checkout||"")>=ymd(new Date());
     if(!box.hidden){box.hidden=true;return}
